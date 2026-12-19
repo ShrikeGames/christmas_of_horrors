@@ -18,11 +18,12 @@ func _physics_process(_delta: float) -> void:
 	if not follow_mouse:
 		return
 	if target_point:
-		var distance:Vector3 = (self.target_point.global_position - self.global_position)
-		if abs(distance.length()) > 0.15:
-			var force:Vector3 = (distance).normalized() * strength
-			force.y *= 2.0
-			apply_central_force(force)
+		self.global_position = self.target_point.global_position
+		#var distance:Vector3 = (self.target_point.global_position - self.global_position)
+		#if abs(distance.length()) > 0.15:
+			#var force:Vector3 = (distance).normalized() * strength
+			#force.y *= 2.0
+			#apply_central_force(force)
 		
 
 func _process(_delta: float) -> void:
