@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dbm7hjy5eq6hu"]
+
+[ext_resource type="Texture2D" uid="uid://bvlxk7sxk2wrb" path="res://assets/textures/photo_placeholder.png" id="1_ff5su"]
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("1_ff5su")
+roughness = 0.5

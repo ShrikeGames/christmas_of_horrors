@@ -54,12 +54,12 @@ collision_mask = 7
 script = ExtResource("1_46wyk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1529548723]
-transform = Transform3D(-4.371139e-08, -1, 0, -4.371139e-08, 1.9106855e-15, -1, 1, -4.371139e-08, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(4.3711392e-08, 4.3711385e-08, 1, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, -4.371139e-08, 0, 0, 0)
 shape = SubResource("CylinderShape3D_tguwm")
 
 [node name="wheel" type="Node3D" parent="." unique_id=1862265197]
 
 [node name="CarWheel" type="MeshInstance3D" parent="wheel" unique_id=669621858]
-transform = Transform3D(0, 0.0068632127, 0, -0.025358856, 0, 0, 0, 0, 0.025358856, 0, -6.670912e-05, -3.241608e-05)
+transform = Transform3D(0.025358856, -3.0000055e-10, 0, 1.1084708e-09, 0.0068632127, 0, 0, 0, 0.025358856, 0, -6.670912e-05, -3.241608e-05)
 mesh = SubResource("ArrayMesh_gluev")
 surface_material_override/0 = ExtResource("3_tguwm")

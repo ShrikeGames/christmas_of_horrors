@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://btgmb0g212ouf"]
+
+[ext_resource type="Texture2D" uid="uid://pqy0kujxlka8" path="res://assets/textures/elf.png" id="1_g060n"]
+
+[resource]
+resource_name = "Material.001"
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("1_g060n")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.0

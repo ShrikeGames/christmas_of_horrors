@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dd4qh25es2n4r"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mrf0u"]
+load_path = "res://.godot/imported/present_elf.png-7fff0cd8bb7db512aa99d52c42ae4e69.s3tc.ctex"
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = SubResource("CompressedTexture2D_mrf0u")
+roughness = 0.5

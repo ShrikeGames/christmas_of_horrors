@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://46y7g2e53gxf"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_eqymm"]
+load_path = "res://.godot/imported/hat_elf.png-c44883c203f10f55aebd3a27581e0dc4.s3tc.ctex"
+
+[resource]
+resource_name = "Material.001"
+cull_mode = 2
+albedo_texture = SubResource("CompressedTexture2D_eqymm")
+roughness = 0.5

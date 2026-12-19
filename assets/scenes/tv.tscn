@@ -29,7 +29,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.42
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 13.728968, 0)
 
 [node name="OnCameraSpot" type="Node3D" parent="SubViewport/Camera3D" index="0" unique_id=119725773]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.66484e-09, 0, -0.22110575)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.978002e-09, -0.05071163, -0.22827008)
 
 [node name="CarBase" parent="SubViewport/Camera3D/OnCameraSpot" index="0" unique_id=2077522736 instance=ExtResource("2_k8w14")]
 process_mode = 4

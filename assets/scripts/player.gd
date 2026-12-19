@@ -1,13 +1,13 @@
 extends CharacterBody3D
 class_name Player
 
-const SPEED: float = 1.0
+const SPEED: float = 1.5
 const MOUSE_TURN: float = 0.05
 @export var mouse_sensitivity: float = 0.15
 @export var turn_vertical_min: float = -1.5
 @export var turn_vertical_max: float = 0.65
 var target_distance: float = 1.0
-@export var min_hold_distance: float = 0.5
+@export var min_hold_distance: float = 0.75
 @export var max_hold_distance: float = 1.5
 @export var scroll_step: float = 0.1
 

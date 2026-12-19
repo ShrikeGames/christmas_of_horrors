@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvg4rscmkvuil"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_uqcwl"]
+load_path = "res://.godot/imported/rudolph_rudolph.png-52bcc6215ef1d980daebbbbea93b6c1c.s3tc.ctex"
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = SubResource("CompressedTexture2D_uqcwl")
+roughness = 0.5
