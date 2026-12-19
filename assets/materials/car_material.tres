@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8465fcyby4wi"]
+
+[ext_resource type="Texture2D" uid="uid://d3if6xggneosk" path="res://assets/models/car_car.png" id="1_iely6"]
+
+[resource]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("1_iely6")
+roughness = 0.5

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d1qe3a1ws8txa"]
+
+[ext_resource type="Script" uid="uid://diq10qrmhyx2y" path="res://assets/scripts/attachment_point.gd" id="1_gjvmv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6eyom"]
+
+[node name="AttachmentPoint" type="Node3D" unique_id=1884076871]
+script = ExtResource("1_gjvmv")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1946436269]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1749280544]
+shape = SubResource("SphereShape3D_6eyom")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

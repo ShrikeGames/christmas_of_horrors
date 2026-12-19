@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://hu2blqdjecit"]
+
+[ext_resource type="PackedScene" uid="uid://dd07jpqnmylfq" path="res://assets/models/light.glb" id="1_cnyg8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mwd3a"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.59607846)
+disable_receive_shadows = true
+grow_amount = 0.352
+
+[node name="light" unique_id=240134736 instance=ExtResource("1_cnyg8")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." index="0" unique_id=456331018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.52403635, 0)
+shadow_enabled = true
+
+[node name="light" parent="." index="1" unique_id=258572459]
+surface_material_override/0 = SubResource("StandardMaterial3D_mwd3a")
