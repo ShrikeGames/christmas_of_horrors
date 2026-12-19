@@ -5,6 +5,14 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_kd4lj"]
 size = Vector3(1.7352295, 1.6004333, 1.6340332)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vytup"]
+transparency = 1
+albedo_color = Color(0.29, 0.29, 0.29, 0.46666667)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vytup"]
+material = SubResource("StandardMaterial3D_vytup")
+size = Vector3(1.8, 1.8, 1.8)
+
 [node name="ColourArea" type="Area3D" unique_id=1858902205]
 collision_layer = 2
 collision_mask = 2
@@ -13,5 +21,8 @@ script = ExtResource("1_vytup")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=658022304]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00018310547, -0.12025452, 0.06652784)
 shape = SubResource("BoxShape3D_kd4lj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1652683405]
+mesh = SubResource("BoxMesh_vytup")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

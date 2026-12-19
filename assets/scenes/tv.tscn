@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://djljy6ppdmxn6"]
+
+[ext_resource type="PackedScene" uid="uid://4q1mfkdvedq0" path="res://assets/models/tv.glb" id="1_4vnnh"]
+[ext_resource type="Script" uid="uid://dgxarahjfpljr" path="res://assets/scripts/tv.gd" id="2_8rhop"]
+[ext_resource type="PackedScene" uid="uid://ctxpbgiwv1jnp" path="res://assets/scenes/car_base.tscn" id="2_k8w14"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_k8w14"]
+size = Vector2(0.65, 0.65)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8rhop"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qk3w5"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_8rhop")
+
+[node name="tv" unique_id=138553790 node_paths=PackedStringArray("on_camera_spot") instance=ExtResource("1_4vnnh")]
+script = ExtResource("2_8rhop")
+on_camera_spot = NodePath("SubViewport/Camera3D/OnCameraSpot")
+
+[node name="SubViewport" type="SubViewport" parent="." index="0" unique_id=2067885499]
+transparent_bg = true
+size = Vector2i(200, 200)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewport" index="0" unique_id=961194634]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.4231536, 13.728968, 0)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport" index="1" unique_id=1299258228]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 13.728968, 0)
+
+[node name="OnCameraSpot" type="Node3D" parent="SubViewport/Camera3D" index="0" unique_id=119725773]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.66484e-09, 0, -0.22110575)
+
+[node name="CarBase" parent="SubViewport/Camera3D/OnCameraSpot" index="0" unique_id=2077522736 instance=ExtResource("2_k8w14")]
+process_mode = 4
+
+[node name="tv" parent="." index="1" unique_id=2053730864]
+transform = Transform3D(0.375, 0, 0, 0, 0.375, 0, 0, 0, 0.375, 0.007588324, 0.6401009, -7.7243894e-05)
+
+[node name="Screen" type="MeshInstance3D" parent="." index="2" unique_id=1604236268]
+transform = Transform3D(-4.371139e-08, 1, 0, 4.371139e-08, 1.9106855e-15, -1, -1, -4.371139e-08, -4.371139e-08, 0.36162043, 0.64005077, 0)
+mesh = SubResource("PlaneMesh_k8w14")
+surface_material_override/0 = SubResource("StandardMaterial3D_qk3w5")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dgh7e24xik2ij"]
 
 [ext_resource type="PackedScene" uid="uid://c3tm7w5mstlev" path="res://assets/models/desk.glb" id="1_cb66b"]
+[ext_resource type="Script" uid="uid://cppbrljhxcltl" path="res://assets/scripts/game.gd" id="1_kc0sw"]
 [ext_resource type="PackedScene" uid="uid://ddvqq06v636lh" path="res://assets/models/photo.glb" id="2_dis88"]
 [ext_resource type="PackedScene" uid="uid://d0c4hpqrdsjl6" path="res://assets/models/wall.glb" id="3_5gf0t"]
 [ext_resource type="PackedScene" uid="uid://dk6riu1lkom6j" path="res://assets/models/floor.glb" id="3_cb5na"]
@@ -8,13 +9,13 @@
 [ext_resource type="PackedScene" uid="uid://khi2tge3yrwn" path="res://assets/models/container_red.glb" id="5_pw37s"]
 [ext_resource type="PackedScene" uid="uid://hu2blqdjecit" path="res://assets/scenes/light.tscn" id="6_5aext"]
 [ext_resource type="PackedScene" uid="uid://6gwffwxvorns" path="res://assets/models/shelf.glb" id="6_wfsp4"]
-[ext_resource type="PackedScene" uid="uid://4q1mfkdvedq0" path="res://assets/models/tv.glb" id="7_3w2km"]
 [ext_resource type="PackedScene" uid="uid://dbkp63krdy7rt" path="res://assets/scenes/colour_area.tscn" id="7_fc420"]
 [ext_resource type="PackedScene" uid="uid://cop2fn60lefb5" path="res://assets/models/container_green.glb" id="7_phsto"]
 [ext_resource type="PackedScene" uid="uid://8uj2e5js4f0f" path="res://assets/models/container_blue.glb" id="8_pkhv0"]
 [ext_resource type="PackedScene" uid="uid://drlu48u61g2rx" path="res://assets/models/shelf_block.glb" id="10_pkhv0"]
 [ext_resource type="PackedScene" uid="uid://ctxpbgiwv1jnp" path="res://assets/scenes/car_base.tscn" id="11_i358u"]
 [ext_resource type="PackedScene" uid="uid://c21txstqexl1d" path="res://assets/scenes/wheel.tscn" id="12_s2rys"]
+[ext_resource type="PackedScene" uid="uid://djljy6ppdmxn6" path="res://assets/scenes/tv.tscn" id="14_fc420"]
 
 [sub_resource type="Environment" id="Environment_cb66b"]
 
@@ -43,7 +44,9 @@ vertical_alignment = 1
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=511529254]
 environment = SubResource("Environment_cb66b")
 
-[node name="World" type="Node3D" parent="." unique_id=1993417992]
+[node name="World" type="Node3D" parent="." unique_id=1993417992 node_paths=PackedStringArray("tv")]
+script = ExtResource("1_kc0sw")
+tv = NodePath("Room/tv")
 
 [node name="Room" type="Node3D" parent="World" unique_id=901654849]
 
@@ -144,19 +147,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.9604645e-08, 0)
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -1.435, 0.99030155, 1.17)
 
 [node name="ColourArea" parent="World/Room/containers/container_red" unique_id=1858902205 instance=ExtResource("7_fc420")]
-colour = Color(1, 0, 0, 0.5019608)
+colour = Color(1, 0, 0, 0.078431375)
 
 [node name="container_green" parent="World/Room/containers" unique_id=840443569 instance=ExtResource("7_phsto")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -1.435, 0.99000007, 0.67)
 
 [node name="ColourArea" parent="World/Room/containers/container_green" unique_id=470013281 instance=ExtResource("7_fc420")]
-colour = Color(0.3564806, 0.6172712, 0, 0.5019608)
+colour = Color(0, 0.6156863, 0, 0.078431375)
 
 [node name="container_blue" parent="World/Room/containers" unique_id=986189763 instance=ExtResource("8_pkhv0")]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, -1.435, 0.99, 0.17)
 
 [node name="ColourArea" parent="World/Room/containers/container_blue" unique_id=1710685051 instance=ExtResource("7_fc420")]
-colour = Color(0, 0.40049914, 0.8636903, 0.5019608)
+colour = Color(0, 0, 0.8627451, 0.078431375)
 
 [node name="floor2" parent="World/Room" unique_id=1330095122 instance=ExtResource("3_cb5na")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7962997, 0)
@@ -252,8 +255,8 @@ transform = Transform3D(0.4268529, 0.9043211, 0, -0.9043211, 0.4268529, 0, 0, 0,
 [node name="Wheel16" parent="World/Room/shelves/toys" unique_id=49529251 instance=ExtResource("12_s2rys")]
 transform = Transform3D(0.77777165, 0.62854695, 0, -0.62854695, 0.77777165, 0, 0, 0, 1, 1.6569458, 0.82908595, 0.7423297)
 
-[node name="tv" parent="World/Room" unique_id=138553790 instance=ExtResource("7_3w2km")]
-transform = Transform3D(-0.5236141, 0, -0.8519556, 0, 1, 0, 0.8519556, 0, -0.5236141, 1.5500934, 0.7893475, -0.813293)
+[node name="tv" parent="World/Room" unique_id=138553790 instance=ExtResource("14_fc420")]
+transform = Transform3D(-0.258819, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.258819, 0.898319, 0.788545, -0.98102856)
 
 [node name="Player" type="CharacterBody3D" parent="World" unique_id=2038972058 node_paths=PackedStringArray("head", "raycast", "target_point")]
 script = ExtResource("5_j62u1")
@@ -280,4 +283,5 @@ collision_mask = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="World/Player/Head/Camera3D/TargetPoint" unique_id=1790819033]
+visible = false
 radius = 0.01

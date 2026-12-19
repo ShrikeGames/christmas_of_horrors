@@ -1,23 +1,30 @@
 extends CharacterBody3D
 class_name Player
 
-const SPEED:float = 3.0
-const MOUSE_TURN:float = 0.05
-@export var mouse_sensitivity:float = 0.15
+const SPEED: float = 1.0
+const MOUSE_TURN: float = 0.05
+@export var mouse_sensitivity: float = 0.15
 @export var turn_vertical_min: float = -1.5
 @export var turn_vertical_max: float = 0.65
-var target_distance_percentage:float = 1.0
-var target_distance:float = 1.0
+var target_distance: float = 1.0
+@export var min_hold_distance: float = 0.5
+@export var max_hold_distance: float = 1.5
+@export var scroll_step: float = 0.1
 
-@export var head:Node3D
-@export var raycast:RayCast3D
-@export var target_point:Node3D
+@export var head: Node3D
+@export var raycast: RayCast3D
+@export var target_point: Node3D
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
-	
+	if event.is_action_pressed("scroll_up"):
+		set_hold_distance(target_distance + scroll_step)
+		return
+	if event.is_action_pressed("scroll_down"):
+		set_hold_distance(target_distance - scroll_step)
+		return
 	if not event is InputEventMouseMotion:
 		return
 	var motion: Vector2 = (event as InputEventMouseMotion).relative * MOUSE_TURN * mouse_sensitivity
@@ -28,23 +35,16 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("activate"):
 		if raycast.is_colliding() and is_instance_of(raycast.get_collider(), ToyPart):
-			var toy_part:ToyPart = raycast.get_collider()
-			target_point.global_position = toy_part.global_position
-			target_distance = (target_point.global_position - self.head.global_position).length()
-			target_distance_percentage = 1.0
-			#print(self.head.global_basis.z.normalized())
-			#target_point.global_position = -self.head.global_basis.z.normalized() * target_distance * target_distance_percentage
-			#print(target_distance)
+			var toy_part: ToyPart = raycast.get_collider()
+			set_hold_distance((toy_part.global_position - target_point.get_parent_node_3d().global_position).length())
 			toy_part.target_point = target_point
 			toy_part.follow_mouse = true
-	#if Input.is_action_just_pressed("scroll_up"):
-		#target_distance_percentage = clampf(target_distance_percentage+0.1, 0.2, 1.2)
-		#target_point.global_position = -self.head.global_basis.z.normalized() * target_distance * target_distance_percentage
-		#
-	#if Input.is_action_just_pressed("scroll_down"):
-		#target_distance_percentage = clampf(target_distance_percentage-0.1, 0.2, 1.2)
-		#target_point.global_position = -self.head.global_basis.z.normalized() * target_distance * target_distance_percentage
-		#
+			Global.picked_up_toy_part.emit(toy_part)
+
+func set_hold_distance(distance: float) -> void:
+	target_distance = clampf(distance, min_hold_distance, max_hold_distance)
+	target_point.position = Vector3(0.0, 0.0, -target_distance)
+
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta

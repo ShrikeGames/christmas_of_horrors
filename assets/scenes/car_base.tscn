@@ -113,15 +113,17 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_pdu5a")
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1i0ds"]
-radius = 0.08544922
-height = 0.23649597
+[sub_resource type="BoxShape3D" id="BoxShape3D_dcs24"]
+size = Vector3(0.07221413, 0.20222473, 0.15893555)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tkngv"]
+size = Vector3(0.106933594, 0.047828674, 0.1423645)
 
 [node name="CarBase" type="RigidBody3D" unique_id=2077522736]
 collision_layer = 3
 collision_mask = 3
 linear_damp = 1.0
-angular_damp = 1.0
+angular_damp = 17.832
 script = ExtResource("1_6hn0r")
 
 [node name="car" type="Node3D" parent="." unique_id=1096074904]
@@ -141,10 +143,23 @@ mesh = SubResource("ArrayMesh_diirt")
 surface_material_override/0 = ExtResource("2_dcs24")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1529548723]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.0002441408, -0.0039596558)
-shape = SubResource("CapsuleShape3D_1i0ds")
+transform = Transform3D(0.03571926, 4.3683496e-08, -0.9993619, 0.9993619, -1.5613385e-09, 0.03571926, 0, -1, -4.371139e-08, 0.0031181627, -0.013637641, -0.006790161)
+shape = SubResource("BoxShape3D_dcs24")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=2094558996]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0017089844, 0.050136566, -0.01701355)
+shape = SubResource("BoxShape3D_tkngv")
 
 [node name="AttachmentPoints" type="Node3D" parent="." unique_id=608917495]
 
 [node name="AttachmentPoint" parent="AttachmentPoints" unique_id=1884076871 instance=ExtResource("2_1i0ds")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, -0.03, 0.054026853)
+
+[node name="AttachmentPoint2" parent="AttachmentPoints" unique_id=641865172 instance=ExtResource("2_1i0ds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, -0.03, -0.060657624)
+
+[node name="AttachmentPoint3" parent="AttachmentPoints" unique_id=287318331 instance=ExtResource("2_1i0ds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -0.03, 0.054026853)
+
+[node name="AttachmentPoint4" parent="AttachmentPoints" unique_id=2115961535 instance=ExtResource("2_1i0ds")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, -0.03, -0.060657624)
