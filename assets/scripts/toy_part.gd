@@ -12,7 +12,7 @@ var default_gravity_scale: float = 1.0
 var current_colour: Color
 var past_colours: Array[Color] = []
 @export var emits_light: bool = false
-
+var end_trigger:bool = false
 func change_colour(colour: Color):
 	if colour == Color.WHITE:
 		return

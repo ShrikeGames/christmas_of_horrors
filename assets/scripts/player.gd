@@ -7,7 +7,7 @@ const MOUSE_TURN: float = 0.05
 @export var turn_vertical_min: float = -1.5
 @export var turn_vertical_max: float = 0.65
 var target_distance: float = 1.0
-@export var min_hold_distance: float = 0.75
+@export var min_hold_distance: float = 0.45
 @export var max_hold_distance: float = 1.5
 @export var scroll_step: float = 0.1
 
@@ -42,7 +42,12 @@ func _process(_delta: float) -> void:
 			toy_part.target_point = target_point
 			toy_part.follow_mouse = true
 			Global.picked_up_toy_part.emit(toy_part)
-
+	if Input.is_action_just_pressed("toggle_mouse"):
+		if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
 func set_hold_distance(distance: float) -> void:
 	target_distance = clampf(distance, min_hold_distance, max_hold_distance)
 	target_point.position = Vector3(0.0, 0.0, -target_distance)

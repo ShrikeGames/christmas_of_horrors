@@ -85,12 +85,12 @@ albedo_texture = SubResource("ViewportTexture_7ehv7")
 sky_top_color = Color(0.29533064, 0.42737484, 0.771042, 1)
 sky_horizon_color = Color(0.5607668, 0.6544135, 0.84875077, 1)
 
-[sub_resource type="Sky" id="Sky_r0xan"]
+[sub_resource type="Sky" id="Sky_jukig"]
 sky_material = SubResource("ProceduralSkyMaterial_nwchs")
 
 [sub_resource type="Environment" id="Environment_vha02"]
 background_mode = 2
-sky = SubResource("Sky_r0xan")
+sky = SubResource("Sky_jukig")
 
 [node name="MainMenu" type="Node3D" unique_id=1598068538 node_paths=PackedStringArray("main_menu_container", "continue_menu_button", "start_menu_button", "options_menu_button", "credits_button", "exit_menu_button", "options_menu_container", "game_options_menu_button", "audio_options_menu_button", "video_options_menu_button", "back_options_menu_button", "game_options_menu_container", "back_game_options_menu_button", "audio_options_menu_container", "back_audio_options_menu_button", "video_options_menu_container", "video_options_fullscreen_toggle_menu_button", "back_video_options_menu_button", "credits_menu_container", "back_credits_menu_button")]
 script = ExtResource("1_dgxna")
@@ -136,12 +136,13 @@ theme_override_constants/outline_size = 20
 text = "[center][color=#ff0000]T[/color][color=#ff7f00]o[/color][color=#ffff00]y[/color][color=#00ff00]s[/color][color=#0000ff]4[/color][color=#4b0082]U[/color][color=#9400d3]s[/color][/center]"
 
 [node name="ContinueMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=1991195594 instance=ExtResource("2_2lj3x")]
+visible = false
 layout_mode = 2
 text = "CONTINUE GAME"
 
 [node name="StartMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=131115008 instance=ExtResource("2_2lj3x")]
 layout_mode = 2
-text = "START NEW GAME"
+text = "PLAY"
 
 [node name="OptionsMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=2091668030 instance=ExtResource("2_2lj3x")]
 layout_mode = 2

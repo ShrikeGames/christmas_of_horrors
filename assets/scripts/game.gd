@@ -9,8 +9,10 @@ var delivered_toys: Array[ToyPart] = []
 @export var ceiling_light: OmniLight3D
 @export var sun_light: DirectionalLight3D
 @export var shelf: Node3D
+@export var final_spawn_spot:Node3D
 @export var knife_scale: float = 3.4
 @export var knife_rotation: Vector3 = Vector3(-90, 0, 0)
+@export var end_scene:String = "res://assets/scenes/end.tscn"
 var simple_colours: Array[Color] = [
 	Color.RED,
 	Color.BLUE,
@@ -162,31 +164,26 @@ func _ready() -> void:
 		Global.play_voice_line.emit(["shift_start", "tut_skip"])
 	
 func _trigger_event(event_id: int):
-	if event_id == 4:
-		# scream and explosion far outside the room, then the intercom reassures you
+	if event_id == 3:
 		var far_away: Vector3 = Vector3(6.0, 2.0, -20.0)
 		_play_sfx("scream", far_away)
 		await get_tree().create_timer(1.2).timeout
 		_play_sfx("explosion", far_away, 0.0, 0.6)
 		await get_tree().create_timer(3.0).timeout
 		Global.play_voice_line.emit(["event_1"])
-	elif event_id == 3:
+	elif event_id == 2:
 		# whispering from the shelf of toys
 		_play_sfx("whispers", shelf.global_position, -8.0, 1.0, 6.0)
 		await get_tree().create_timer(7.0).timeout
 		Global.play_voice_line.emit(["event_2"])
-	elif event_id == 2:
+	elif event_id == 1:
 		_play_sfx("flicker", ceiling_light.global_position, 0.0, 1.0, 3.0)
 		await _flicker_lights(3.0)
-	elif event_id == 1:
+	elif event_id == 4:
 		var elf: ToyPart = _spawn_knife_elf()
-		_play_sfx("footsteps", elf.global_position, -6.0, 1.4, 2.0)
-		# wait until the player turns around and sees it
-		var camera: Camera3D = get_viewport().get_camera_3d()
-		while is_instance_valid(elf) and not camera.is_position_in_frustum(elf.global_position):
-			await get_tree().process_frame
-		if is_instance_valid(elf):
-			_play_sfx("sting", elf.global_position)
+		_play_sfx("sting", elf.global_position, -6.0, 1.4, 2.0)
+		_play_sfx("flicker", ceiling_light.global_position, 0.0, 1.0, 3.0)
+		await _flicker_lights(10.0)
 
 func _play_sfx(key: String, at: Vector3, volume_db: float = 0.0, pitch: float = 1.0, duration: float = 0.0) -> void:
 	var sfx: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
@@ -216,6 +213,7 @@ func _flicker_lights(duration: float) -> void:
 
 func _spawn_knife_elf() -> ToyPart:
 	var elf: ToyPart = (Global.toy_part_1_0 as PackedScene).instantiate()
+	elf.end_trigger = true
 	var hand: BoneAttachment3D = BoneAttachment3D.new()
 	hand.bone_name = "mixamorig_RightHand"
 	elf.get_node("elf/elf2/Armature/Skeleton3D").add_child(hand)
@@ -225,12 +223,11 @@ func _spawn_knife_elf() -> ToyPart:
 	knife.position.y+=0.4
 	hand.add_child(knife)
 	add_child(elf)
-	# just behind the player, dropped onto the floor, facing them
 	var behind: Vector3 = player.global_basis.z
 	behind.y = 0.0
-	var spawn: Vector3 = shelf.global_position
+	var spawn: Vector3 = final_spawn_spot.global_position
 	elf.global_position = spawn + Vector3.UP * 0.3
-	elf.look_at(Vector3(player.global_position.x, elf.global_position.y, player.global_position.z).rotated(Vector3.UP,90), Vector3.UP, true)
+	elf.look_at(Vector3(player.global_position.x, elf.global_position.y, player.global_position.z), Vector3.UP, true)
 	return elf
 
 	
@@ -257,7 +254,8 @@ func _picked_up_toy_part(toy_part: ToyPart):
 	print("_picked_up_toy_part ", toy_part)
 	if Global.save_data["toys_delivered"] == 3:
 		Global.trigger_event.emit(3)
-	
+	if toy_part.end_trigger:
+		get_tree().change_scene_to_file(end_scene)
 	pass
 	
 func _dropped_toy_part(toy_part: ToyPart):

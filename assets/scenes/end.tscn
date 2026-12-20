@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://ewwl0hdygg7"]
+
+[ext_resource type="Theme" uid="uid://cvbr13mu1wmpr" path="res://assets/system/menu/assets/themes/menu_theme.tres" id="1_7bpvn"]
+[ext_resource type="Script" uid="uid://cbanqglira5q6" path="res://assets/scripts/fade_in.gd" id="1_vtc70"]
+[ext_resource type="PackedScene" uid="uid://d0c4hpqrdsjl6" path="res://assets/models/wall.glb" id="2_kneeu"]
+[ext_resource type="Script" uid="uid://csko0f3w8g5tx" path="res://assets/scripts/player.gd" id="3_vtc70"]
+[ext_resource type="PackedScene" uid="uid://bdsmfarwa2274" path="res://assets/models/elf.fbx" id="4_uk8yv"]
+[ext_resource type="AudioStream" uid="uid://hiqobwojtg2e" path="res://assets/audio/sfx/stabs.wav" id="5_eolml"]
+[ext_resource type="AudioStream" uid="uid://cd04fjkpwn2j0" path="res://assets/audio/sfx/dragon-studio-scary-ghost-whisper-410565.mp3" id="6_kneeu"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_udoy4"]
+sky_top_color = Color(0.29533064, 0.42737484, 0.771042, 1)
+sky_horizon_color = Color(0.5607668, 0.6544135, 0.84875077, 1)
+
+[sub_resource type="Sky" id="Sky_r0xan"]
+sky_material = SubResource("ProceduralSkyMaterial_udoy4")
+
+[sub_resource type="Environment" id="Environment_1nkhe"]
+background_mode = 2
+sky = SubResource("Sky_r0xan")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7ngg0"]
+radius = 0.35888672
+height = 1.425293
+
+[node name="End" type="Node3D" unique_id=1865290123]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=298966995]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=227409977]
+visible = false
+custom_minimum_size = Vector2(800, 600)
+offset_right = 800.0
+offset_bottom = 600.0
+color = Color(1, 0.3466667, 0.3, 0.5176471)
+script = ExtResource("1_vtc70")
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer" unique_id=1179430375]
+offset_right = 800.0
+offset_bottom = 600.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/CenterContainer" unique_id=1736252043]
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 2
+theme = ExtResource("1_7bpvn")
+bbcode_enabled = true
+text = "[center]Thank's for playing!
+(There are no other endings)[/center]"
+fit_content = true
+scroll_active = false
+
+[node name="wall" parent="." unique_id=2052206244 instance=ExtResource("2_kneeu")]
+transform = Transform3D(3.85, 0, 0, 0, 3.85, 0, 0, 0, 3.85, -0.70534396, -0.6918705, -0.054164886)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=709452588]
+environment = SubResource("Environment_1nkhe")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=433922958 node_paths=PackedStringArray("head", "raycast", "target_point")]
+process_mode = 4
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.3776577, -0.37854955, 0)
+script = ExtResource("3_vtc70")
+head = NodePath("Head")
+raycast = NodePath("Head/Camera3D/RayCast")
+target_point = NodePath("Head/Camera3D/TargetPoint")
+capture_mouse = false
+
+[node name="Collider" type="CollisionShape3D" parent="Player" unique_id=1505613520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6955444, 0)
+shape = SubResource("CapsuleShape3D_7ngg0")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=746048870]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3075856, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=2087409904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13184929, 0)
+current = true
+fov = 90.0
+
+[node name="RayCast" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=1380267852]
+target_position = Vector3(0, 0, -1.5)
+collision_mask = 130
+
+[node name="TargetPoint" type="Node3D" parent="Player/Head/Camera3D" unique_id=1199062753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.5)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Player/Head/Camera3D/TargetPoint" unique_id=577037601]
+visible = false
+radius = 0.01
+
+[node name="elf" parent="." unique_id=1395511015 instance=ExtResource("4_uk8yv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.69760597, -5.4241014, -0.02058816)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=285685952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.425421, 0.39924943, 0)
+stream = ExtResource("5_eolml")
+autoplay = true
+bus = &"SFX"
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=174829418]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.425421, 0.39924943, 0)
+stream = ExtResource("6_kneeu")
+autoplay = true
+bus = &"Voice"

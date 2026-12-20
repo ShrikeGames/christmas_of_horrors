@@ -166,13 +166,14 @@ one_shot = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=511529254]
 environment = SubResource("Environment_cb66b")
 
-[node name="World" type="Node3D" parent="." unique_id=1993417992 node_paths=PackedStringArray("tv", "player", "ceiling_light", "sun_light", "shelf")]
+[node name="World" type="Node3D" parent="." unique_id=1993417992 node_paths=PackedStringArray("tv", "player", "ceiling_light", "sun_light", "shelf", "final_spawn_spot")]
 script = ExtResource("1_kc0sw")
 tv = NodePath("Room/tv")
 player = NodePath("Player")
 ceiling_light = NodePath("Room/light/OmniLight3D")
 sun_light = NodePath("Room/DirectionalLight3D")
 shelf = NodePath("Room/shelves/shelf6")
+final_spawn_spot = NodePath("Room/FinalToySpawnSpot")
 
 [node name="Room" type="Node3D" parent="World" unique_id=901654849]
 
@@ -466,6 +467,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4772382, 0.82293844, 0.7894
 
 [node name="tv" parent="World/Room" unique_id=138553790 instance=ExtResource("14_fc420")]
 transform = Transform3D(-0.258819, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.258819, 0.898319, 0.788545, -0.98102856)
+
+[node name="FinalToySpawnSpot" type="Node3D" parent="World/Room" unique_id=596549586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8552762, 1.8453658, -0.87563074)
 
 [node name="Player" parent="World" unique_id=433922958 instance=ExtResource("24_jdjof")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.079189, 0)
