@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://vc0pkd7i0new"]
+
+[ext_resource type="Script" uid="uid://bauklbbl5wxf0" path="res://assets/scripts/clock.gd" id="1_a7xhr"]
+[ext_resource type="PackedScene" uid="uid://ck7102nnjug3k" path="res://assets/models/clock.glb" id="1_sdbpg"]
+[ext_resource type="AudioStream" uid="uid://hr33kogeobli" path="res://assets/audio/sfx/dragon-studio-slow-cinematic-clock-ticking-357979.wav" id="2_k5nif"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_k5nif"]
+size = Vector3(0.075, 0.055, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a7xhr"]
+albedo_color = Color(0.6915211, 0.0004834012, 0.03998953, 1)
+
+[node name="Clock" type="Node3D" unique_id=785853020 node_paths=PackedStringArray("second_hand")]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+script = ExtResource("1_a7xhr")
+second_hand = NodePath("second_hand")
+
+[node name="clock" parent="." unique_id=972521558 instance=ExtResource("1_sdbpg")]
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1721658562]
+stream = ExtResource("2_k5nif")
+volume_db = -18.0
+autoplay = true
+bus = &"SFX"
+
+[node name="second_hand" type="Node3D" parent="." unique_id=920723679]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="second_hand" unique_id=30561036]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.009327931, -0.3751862)
+mesh = SubResource("BoxMesh_k5nif")
+surface_material_override/0 = SubResource("StandardMaterial3D_a7xhr")
+
+[node name="Timer" type="Timer" parent="second_hand" unique_id=440378048]
+autostart = true
+
+[connection signal="timeout" from="second_hand/Timer" to="." method="_on_timer_timeout"]
