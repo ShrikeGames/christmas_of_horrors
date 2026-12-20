@@ -238,8 +238,9 @@ func _coloured_toy_part(toy_part: ToyPart, colour: Color):
 	print("_coloured_toy_part ", toy_part, colour)
 	if Global.save_data["settings"]["toggles"]["tutorial"]:
 		Global.play_voice_line.emit(["tut_step_2", "tut_step_3"])
-	if Global.save_data["toys_delivered"] == 5:
+	if Global.save_data["toys_delivered"] == 5 and not Global.save_data["events"]["4"]:
 		Global.trigger_event.emit(4)
+		Global.save_data["events"]["4"] = true
 	
 	pass
 
@@ -252,8 +253,9 @@ func _attached_toy_part(toy_part: ToyPart):
 	
 func _picked_up_toy_part(toy_part: ToyPart):
 	print("_picked_up_toy_part ", toy_part)
-	if Global.save_data["toys_delivered"] == 3:
+	if Global.save_data["toys_delivered"] == 3 and not Global.save_data["events"]["3"]:
 		Global.trigger_event.emit(3)
+		Global.save_data["events"]["3"] = true
 	if toy_part.end_trigger:
 		get_tree().change_scene_to_file(end_scene)
 	pass
@@ -270,10 +272,12 @@ func _delivered_toy_part(toy_part: ToyPart):
 		Global.play_voice_line.emit(["tut_step_4", "tut_step_5"])
 	
 	Global.save_data["toys_delivered"] += 1
-	if Global.save_data["toys_delivered"] == 2:
+	if Global.save_data["toys_delivered"] == 2 and not Global.save_data["events"]["1"]:
 		Global.trigger_event.emit(1)
-	elif Global.save_data["toys_delivered"] == 4:
+		Global.save_data["events"]["1"] = true
+	elif Global.save_data["toys_delivered"] == 4 and not Global.save_data["events"]["2"]:
 		Global.trigger_event.emit(2)
+		Global.save_data["events"]["2"] = true
 	
 func _on_delivery_area_body_entered(body: Node3D) -> void:
 	if not body is ToyPart:

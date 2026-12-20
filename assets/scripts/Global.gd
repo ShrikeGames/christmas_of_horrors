@@ -17,6 +17,10 @@ signal play_voice_line
 # int id
 signal trigger_event
 
+var save_file_location: String = "user://save_data_v2.json"
+var CHEVRON_LEFT:String = "<"
+var CHEVRON_RIGHT:String = ">"
+
 var toy_part_0_0: Resource = load("res://assets/scenes/car_base.tscn")
 var toy_part_0_1: Resource = load("res://assets/scenes/wheel.tscn")
 var toy_part_1_0: Resource = load("res://assets/scenes/elf_base.tscn")
@@ -85,13 +89,18 @@ var sfx: Dictionary = {
 	"footsteps": "res://assets/audio/sfx/freesound_community-footsteps-on-wood-floor-14735.mp3",
 	"sting": "res://assets/audio/sfx/u_903n3qx7rq-dramatic-sting-118943.mp3",
 }
-var save_file_location: String = "user://save_data_v1.json"
-var CHEVRON_LEFT:String = "⟪"
-var CHEVRON_RIGHT:String = "⟫"
 
 var DEFAULT_SAVE_DATA:Dictionary = {
 	"toys_delivered": 0,
 	"tutorial_steps_completed": 0,
+	"events": {
+		"1": false,
+		"2": false,
+		"3": false,
+		"4": false,
+		"5": false,
+		"6": false
+	},
 	"settings": {
 		"toggles": {
 			"difficulty": 1,
@@ -102,7 +111,7 @@ var DEFAULT_SAVE_DATA:Dictionary = {
 			"volume": {
 				"Master": 90.0,
 				"UI": 90.0,
-				"Music": 90.0,
+				"Music": 50.0,
 				"SFX": 90.0,
 				"Voice": 90.0
 			}
