@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://b7ldl6i67vx2m"
-path="res://.godot/imported/NotoSansCJK-Bold.ttc-548d0744ed47b6ac1c1e438ec9a16081.fontdata"
+uid="uid://cnlhff8wqpsc4"
+path="res://.godot/imported/NotoSansCJK-Bold.ttc-c407bec39fd530dbed8024a8cdffcc1a.fontdata"
 
 [deps]
 
-source_file="res://assets/fonts/NotoSansCJK-Bold.ttc"
-dest_files=["res://.godot/imported/NotoSansCJK-Bold.ttc-548d0744ed47b6ac1c1e438ec9a16081.fontdata"]
+source_file="res://assets/system/global/assets/fonts/NotoSansCJK-Bold.ttc"
+dest_files=["res://.godot/imported/NotoSansCJK-Bold.ttc-c407bec39fd530dbed8024a8cdffcc1a.fontdata"]
 
 [params]
 

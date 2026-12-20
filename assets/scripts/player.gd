@@ -14,9 +14,11 @@ var target_distance: float = 1.0
 @export var head: Node3D
 @export var raycast: RayCast3D
 @export var target_point: Node3D
+@export var capture_mouse:bool = true
 
 func _ready() -> void:
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if capture_mouse:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("scroll_up"):

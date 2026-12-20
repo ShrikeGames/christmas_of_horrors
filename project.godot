@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Toys4Us"
-run/main_scene="uid://dgh7e24xik2ij"
+run/main_scene="uid://i1o7ewiwim8t"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[audio]
+
+buses/default_bus_layout="uid://b5vy0hi17p8cu"
 
 [autoload]
 
@@ -21,12 +25,11 @@ Global="*uid://vyayhjpdfphm"
 
 [display]
 
-window/size/viewport_width=400
-window/size/viewport_height=300
+window/size/viewport_width=800
+window/size/viewport_height=600
 window/size/window_width_override=1200
 window/size/window_height_override=900
 window/stretch/mode="viewport"
-window/stretch/scale_mode="integer"
 
 [input]
 

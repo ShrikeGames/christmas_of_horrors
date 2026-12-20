@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dy07h8eymnlnd"]
+
+[ext_resource type="Script" uid="uid://c5gfar0i7pxa7" path="res://assets/scripts/intercom.gd" id="1_58ve3"]
+[ext_resource type="PackedScene" uid="uid://6tgfub5i2gch" path="res://assets/models/intercom.glb" id="2_6ydv4"]
+[ext_resource type="AudioStream" uid="uid://dlh2yms37bahc" path="res://assets/audio/sfx/freesound_community-distant-helicopter-hover-24994_cut.wav" id="3_tbnwq"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_h5j7u"]
+radius = 0.2461996
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8vm3o"]
+size = Vector3(0.17749023, 0.7949829, 0.5184326)
+
+[node name="Intercom" type="RigidBody3D" unique_id=647862483 node_paths=PackedStringArray("player", "eye", "voice_audio_player")]
+collision_layer = 3
+collision_mask = 3
+gravity_scale = 0.0
+lock_rotation = true
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_58ve3")
+player = NodePath("")
+eye = NodePath("intercom2")
+voice_audio_player = NodePath("AudioStreamPlayer3D")
+
+[node name="intercom2" parent="." unique_id=748069914 instance=ExtResource("2_6ydv4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1811805730]
+shape = SubResource("SphereShape3D_h5j7u")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1709074791]
+transform = Transform3D(0.67575747, 0.7371239, 0, -0.7371239, 0.67575747, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_8vm3o")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=1810624018]
+transform = Transform3D(0.6494479, -0.7604059, 0, 0.7604059, 0.6494479, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_8vm3o")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2139903598]
+bus = &"Voice"
+
+[node name="AudioStreamPlayer3D2" type="AudioStreamPlayer3D" parent="." unique_id=1462130241]
+stream = ExtResource("3_tbnwq")
+autoplay = true
+bus = &"SFX"
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]

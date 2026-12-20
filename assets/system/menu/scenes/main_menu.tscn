@@ -1,0 +1,388 @@
+[gd_scene format=4 uid="uid://i1o7ewiwim8t"]
+
+[ext_resource type="Theme" uid="uid://cvbr13mu1wmpr" path="res://assets/system/menu/assets/themes/menu_theme.tres" id="1_c0ymv"]
+[ext_resource type="Script" uid="uid://db08qrkxgo1wp" path="res://assets/system/menu/scripts/main_menu.gd" id="1_dgxna"]
+[ext_resource type="PackedScene" uid="uid://m34pi88kuk80" path="res://assets/system/menu/scenes/menu_button.tscn" id="2_2lj3x"]
+[ext_resource type="PackedScene" uid="uid://bsss805hi0wes" path="res://assets/system/menu/scenes/menu_title.tscn" id="3_5x4hn"]
+[ext_resource type="PackedScene" uid="uid://bg5ltcnyfa3yd" path="res://assets/system/menu/scenes/menu_toggle_button.tscn" id="5_7eey7"]
+[ext_resource type="Script" uid="uid://dgxarahjfpljr" path="res://assets/scripts/tv.gd" id="7_7ehv7"]
+[ext_resource type="PackedScene" uid="uid://d0c4hpqrdsjl6" path="res://assets/models/wall.glb" id="7_nwchs"]
+[ext_resource type="PackedScene" uid="uid://fo3mc7n2vn6" path="res://assets/system/menu/scenes/menu_volume_slider.tscn" id="7_vha02"]
+[ext_resource type="PackedScene" uid="uid://b3ew4hq3cf24t" path="res://assets/scenes/elf_base.tscn" id="8_0xgwd"]
+[ext_resource type="PackedScene" uid="uid://bpvpp3xk7yabc" path="res://assets/scenes/hat.tscn" id="9_v5qma"]
+[ext_resource type="PackedScene" uid="uid://dmj1mg45rpoqo" path="res://assets/models/rudolph.glb" id="10_nwchs"]
+[ext_resource type="Script" uid="uid://jjpp1rl8odu4" path="res://assets/scripts/toy_part.gd" id="11_r0xan"]
+[ext_resource type="Texture2D" uid="uid://carleipsomau" path="res://assets/models/tv_tv.png" id="12_jukig"]
+[ext_resource type="PackedScene" uid="uid://ddvqq06v636lh" path="res://assets/models/photo.glb" id="13_0xgwd"]
+[ext_resource type="PackedScene" uid="uid://c3tm7w5mstlev" path="res://assets/models/desk.glb" id="14_v5qma"]
+[ext_resource type="PackedScene" uid="uid://u64xb8l6uuyb" path="res://assets/scenes/player.tscn" id="16_jukig"]
+[ext_resource type="PackedScene" uid="uid://dy07h8eymnlnd" path="res://assets/scenes/intercom.tscn" id="16_r0xan"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_7w56u"]
+radius = 0.025333015
+
+[sub_resource type="SphereMesh" id="SphereMesh_yuvd1"]
+radius = 0.025
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6c4b7"]
+albedo_color = Color(1, 0, 0, 1)
+emission_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dnvpl"]
+resource_name = "Material"
+cull_mode = 2
+albedo_texture = ExtResource("12_jukig")
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_udilg"]
+_surfaces = [{
+"aabb": AABB(-1, -1.7028307, -1, 2, 2.7028308, 2),
+"format": 34359742465,
+"index_count": 180,
+"index_data": PackedByteArray("AAABAAIAAwACAAEABAAAAAIAAwAEAAIAAwADAAQAAwAEAAQAAAAFAAEABgABAAUABgADAAEAAAAHAAUABgAGAAMABgADAAMABAAIAAAACAAGAAYABAAEAAgABAAIAAgACAAIAAYAAwAJAAQACAAKAAAAAAAKAAcABQAHAAsABQALAAYABwAMAAsACgANAAcABwANAAwACgAOAA0ADwAMAA0ACwAMAA8ADwANAA4ACwAPABAAEAAPAA4AEAAOAAoABgALABAACAAQAAoABgAQAAgABgARAAMAAwARAAkACAASAAYABgASABEACAATABIABAATAAgABAAJABMAEwAUABIAEgAVABEAEgAUABUAEQAWAAkAEQAVABYACQAXABMAEwAXABQACQAWABcAFAAYABUAFgAZABcAFwAaABQAFAAaABgAFwAZABoAFQAYABsAFQAbABYAGwAYABoAFgAbABkAGwAaABkA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 28,
+"vertex_data": PackedByteArray("jCNlPwAAgD8AAIC/AACAvwAAgD8AAIA/AACAvwAAgD8AAIC/AACAvwAAgL8AAIA/AACAvwAAgL8AAIC/jCNlPwAAgD8AAIA/jCNlPwAAgL8AAIA/AACAP/MgXD/zIFw/jCNlPwAAgL8AAIC/lGAwv/G6lr+UYDC/AACAP/MgXD/zIFy/AACAP/MgXL/zIFw/d15uP/MgXL/zIFw/d15uP/MgXD/zIFw/d15uP/MgXD/zIFy/d15uP/MgXL/zIFy/AACAP/MgXL/zIFy/lGAwv/G6lr+UYDA/lGAwP/G6lr+UYDA/lGAwP/G6lr+UYDC/lGAwPxAdv7+UYDA/lGAwvxAdv7+UYDA/lGAwvxAdv7+UYDC/lGAwPxAdv7+UYDC/9EVqv1v22b/0RWo/9EVqP1v22b/0RWq/9EVqP1v22b/0RWo/9EVqv1v22b/0RWq/")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_n8wcq"]
+resource_local_to_scene = true
+resource_name = "tv_Cube"
+_surfaces = [{
+"aabb": AABB(-1, -1.7028307, -1, 2, 2.7028308, 2),
+"attribute_data": PackedByteArray("NCtAP+ArsD65fFg/sBF/Prl8WD/gK7A+NCtAP7ARfz62p0M+dDkTP+Z2kj7ez/U+5naSPnQ5Ez+2p0M+3s/1PranQz4ELlw/5naSPn7cQz/mdpI+BC5cP7anQz5+3EM/tqdDPgQuXD+2p0M+ftxDP7anQz5+3EM/tqdDPgQuXD+2p0M++YorP7anQz75iis/tqdDPnQ5Ez+2p0M+dDkTP7anQz7ez/U+tqdDPt7P9T40K0A/4CuwPjQrQD+wEX8+NCtAP7ARfz40K0A/4CuwPranQz5+3EM/5naSPvmKKz/mdpI+ftxDP7anQz75iis/X0wmP/FAdT+F/A0/BNF1P4X8DT8E0XU/X0wmP/FAdT+2p0M+dDkTP7anQz7ez/U+tqdDPt7P9T62p0M+dDkTP1xvcz/E23Y//h1bPzOvdj/+HVs/M692P1xvcz/E23Y/osxCP6OCdj9Geyo/ElZ2P0Z7Kj8SVnY/osxCP6OCdj/+HVs/M692P6LMQj+jgnY/osxCP6OCdj/+HVs/M692P7anQz75iis/tqdDPnQ5Ez+2p0M+dDkTP7anQz75iis/tqdDPgQuXD+2p0M+ftxDP7anQz5+3EM/tqdDPgQuXD+2p0M++YorP7anQz50ORM/tqdDPnQ5Ez+2p0M++YorP7anQz5+3EM/tqdDPvmKKz+2p0M++YorP7anQz5+3EM/QMPEPfmKKz+2p0M+dDkTP7anQz75iis/QMPEPXQ5Ez+2p0M+ftxDP7anQz75iis/tqdDPvmKKz+2p0M+ftxDP7anQz50ORM/tqdDPt7P9T62p0M+3s/1PranQz50ORM/tqdDPgQuXD+2p0M+ftxDP7anQz5+3EM/tqdDPgQuXD9E+NA8dRdqP0T40DxG6H4/RPjQPEbofj9E+NA8dRdqP+Z2kj50ORM/tqdDPnQ5Ez+2p0M+dDkTP+Z2kj50ORM/tqdDPvmKKz/mdpI++YorP+Z2kj75iis/tqdDPvmKKz+2p0M+dDkTP7anQz75iis/tqdDPvmKKz+2p0M+dDkTP7wzWD2Q99o+7dvYPsAQaT3t29g+kPfaPrwzWD3AEGk9mcTaPXUXaj9E+NA8dRdqP0T40Dx1F2o/mcTaPXUXaj+ZxNo9Ruh+P5nE2j11F2o/mcTaPXUXaj+ZxNo9Ruh+P0T40DxG6H4/mcTaPUbofj+ZxNo9Ruh+P0T40DxG6H4/"),
+"format": 34359742487,
+"index_count": 180,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0ADgANABAADgAQABEAEQAQABIAEQASABMAEwASABQAEwAUABUAFgAXABgAFgAZABcAGgAbABwAGgAdABsAHgAfACAAHgAhAB8AIgAjACQAIgAlACMAJgAnACgAJgApACcAKgArACwAKgAtACsALgAvADAALgAxAC8AMgAzADQAMgA1ADMANgA3ADgANgA5ADcAOgA7ADwAOgA9ADsAPgA/AEAAPgBBAD8AQgBDAEQAQgBFAEMARgBHAEgARgBJAEcASgBLAEwASgBNAEsATgBPAFAATgBRAE8AUgBTAFQAUgBVAFMAVgBXAFgAVgBZAFcAWgBbAFwAWgBdAFsAXgBfAGAAXgBhAF8AYgBjAGQAYgBlAGMAZgBnAGgAZgBpAGcAagBrAGwAagBtAGsAbgBvAHAAbgBxAG8A"),
+"material": SubResource("StandardMaterial3D_dnvpl"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 114,
+"vertex_data": PackedByteArray("jCNlPwAAgD8AAIC/AACAvwAAgD8AAIA/AACAvwAAgD8AAIC/jCNlPwAAgD8AAIA/jCNlPwAAgL8AAIA/AACAvwAAgD8AAIA/jCNlPwAAgD8AAIA/AACAvwAAgL8AAIA/AACAvwAAgL8AAIA/AACAvwAAgD8AAIC/AACAvwAAgD8AAIA/AACAvwAAgL8AAIC/AACAvwAAgL8AAIA/AACAvwAAgL8AAIC/AACAvwAAgL8AAIC/AACAvwAAgL8AAIA/jCNlPwAAgL8AAIC/jCNlPwAAgL8AAIC/jCNlPwAAgL8AAIA/jCNlPwAAgL8AAIA/AACAvwAAgL8AAIA/AACAvwAAgL8AAIA/jCNlPwAAgD8AAIC/AACAP/MgXD/zIFw/jCNlPwAAgD8AAIA/AACAP/MgXD/zIFy/AACAvwAAgL8AAIC/jCNlPwAAgD8AAIC/AACAvwAAgD8AAIC/jCNlPwAAgL8AAIC/jCNlPwAAgL8AAIA/lGAwv/G6lr+UYDA/AACAvwAAgL8AAIA/lGAwP/G6lr+UYDA/lGAwP/G6lr+UYDA/lGAwvxAdv7+UYDA/lGAwv/G6lr+UYDA/lGAwPxAdv7+UYDA/AACAvwAAgL8AAIA/lGAwv/G6lr+UYDC/AACAvwAAgL8AAIC/lGAwv/G6lr+UYDA/jCNlPwAAgL8AAIC/lGAwP/G6lr+UYDA/jCNlPwAAgL8AAIA/lGAwP/G6lr+UYDC/AACAvwAAgL8AAIC/lGAwP/G6lr+UYDC/jCNlPwAAgL8AAIC/lGAwv/G6lr+UYDC/lGAwPxAdv7+UYDC/9EVqP1v22b/0RWo/lGAwPxAdv7+UYDA/9EVqP1v22b/0RWq/lGAwv/G6lr+UYDA/lGAwvxAdv7+UYDC/lGAwv/G6lr+UYDC/lGAwvxAdv7+UYDA/lGAwP/G6lr+UYDC/lGAwPxAdv7+UYDA/lGAwP/G6lr+UYDA/lGAwPxAdv7+UYDC/lGAwv/G6lr+UYDC/lGAwPxAdv7+UYDC/lGAwP/G6lr+UYDC/lGAwvxAdv7+UYDC/9EVqv1v22b/0RWq/9EVqP1v22b/0RWo/9EVqP1v22b/0RWq/9EVqv1v22b/0RWo/lGAwvxAdv7+UYDC/9EVqP1v22b/0RWq/lGAwPxAdv7+UYDC/9EVqv1v22b/0RWq/lGAwPxAdv7+UYDA/9EVqv1v22b/0RWo/lGAwvxAdv7+UYDA/9EVqP1v22b/0RWo/lGAwvxAdv7+UYDA/9EVqv1v22b/0RWq/lGAwvxAdv7+UYDC/9EVqv1v22b/0RWo/AACAP/MgXL/zIFw/d15uP/MgXL/zIFy/AACAP/MgXL/zIFy/d15uP/MgXL/zIFw/jCNlPwAAgD8AAIA/AACAP/MgXL/zIFw/jCNlPwAAgL8AAIA/AACAP/MgXD/zIFw/jCNlPwAAgL8AAIC/AACAP/MgXD/zIFy/jCNlPwAAgD8AAIC/AACAP/MgXL/zIFy/jCNlPwAAgL8AAIA/AACAP/MgXL/zIFy/jCNlPwAAgL8AAIC/AACAP/MgXL/zIFw/d15uP/MgXL/zIFy/d15uP/MgXD/zIFw/d15uP/MgXD/zIFy/d15uP/MgXL/zIFw/AACAP/MgXD/zIFw/d15uP/MgXL/zIFw/AACAP/MgXL/zIFw/d15uP/MgXD/zIFw/AACAP/MgXD/zIFy/d15uP/MgXD/zIFw/AACAP/MgXD/zIFw/d15uP/MgXD/zIFy/AACAP/MgXL/zIFy/d15uP/MgXD/zIFy/AACAP/MgXD/zIFy/d15uP/MgXL/zIFy//3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f/9//3////9//3//f////3//f/9/////f/9//3///wAA/3//f///AAD/f/9///8AAP9//3///wAA/3//f////3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////7//f///////v/9///////+//3///////78wyc22////vzDJzbb///+/MMnNtv///78wyc22////v///////f/////////9//////////3//////////f////3+ELv///z//f4Qu////P/9/hC7///8//3+ELv///z//f/9/////P/9//3////8//3//f////z//f/9/////P3pRhC7///+/elGELv///796UYQu////v3pRhC7///+/PLs9O////788uz07////vzy7PTv///+/PLs9O////7+ErgAA////v4SuAAD///+/hK4AAP///7+ErgAA////v5a9aML///+/lr1owv///7+WvWjC////v5a9aML///+/AAD/f////78AAP9/////vwAA/3////+/AAD/f////7////9/////v////3////+/////f////7////9/////v/////////+//////////7//////////v/////////+//38AAP///7//fwAA////v/9/AAD///+//38AAP///7+Wvf//////v5a9//////+/lr3//////7+Wvf//////v/9/aML///8//39owv///z//f2jC////P/9/aML///8/aEJowv///79oQmjC////v2hCaML///+/aEJowv///7//f///////v/9///////+//3///////7//f///////vzDJ/3////8/MMn/f////z8wyf9/////PzDJ/3////8////Ntv///7///822////v///zbb///+////Ntv///78wyTFJ////vzDJMUn///+/MMkxSf///78wyTFJ////v////3//f///////f/9///////9//3///////3//f////////////7//////////v/////////+//////////7//fwAA////v/9/AAD///+//38AAP///7//fwAA////v/9//3////8//3//f////z//f/9/////P/9//3////8/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_udilg")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_o54y5"]
+data = PackedVector3Array(0.89507365, 1, -1, -1, 1, 1, -1, 1, -1, 0.89507365, 1, -1, 0.89507365, 1, 1, -1, 1, 1, 0.89507365, -1, 1, -1, 1, 1, 0.89507365, 1, 1, 0.89507365, -1, 1, -1, -1, 1, -1, 1, 1, -1, -1, 1, -1, 1, -1, -1, 1, 1, -1, -1, 1, -1, -1, -1, -1, 1, -1, -1, -1, 1, -1, -1, -1, -1, -1, -1, -1, -1, 1, -1, -1, 1, -1, -1, -1, 0.89507365, 1, -1, 1, 0.85987777, 0.85987777, 0.89507365, 1, 1, 0.89507365, 1, -1, 1, 0.85987777, -0.85987777, 1, 0.85987777, 0.85987777, -1, -1, -1, 0.89507365, 1, -1, -1, 1, -1, -1, -1, -1, 0.89507365, -1, -1, 0.89507365, 1, -1, 0.89507365, -1, 1, -0.68897367, -1.17758, 0.68897367, -1, -1, 1, 0.89507365, -1, 1, 0.68897367, -1.17758, 0.68897367, -0.68897367, -1.17758, 0.68897367, 0.89507365, -1, -1, 0.89507365, -1, 1, 0.89507365, -1, 1, 0.89507365, -1, -1, 0.89507365, -1, -1, 0.89507365, -1, 1, -1, -1, -1, 0.89507365, -1, -1, 0.89507365, -1, -1, -1, -1, -1, -1, -1, -1, 0.89507365, -1, -1, 0.89507365, -1, 1, -1, -1, 1, -1, -1, 1, 0.89507365, -1, 1, 0.89507365, -1, 1, -1, -1, 1, 0.68897367, -1.17758, 0.68897367, -0.68897367, -1.4930744, 0.68897367, -0.68897367, -1.17758, 0.68897367, 0.68897367, -1.17758, 0.68897367, 0.68897367, -1.4930744, 0.68897367, -0.68897367, -1.4930744, 0.68897367, -1, -1, 1, -0.68897367, -1.17758, -0.68897367, -1, -1, -1, -1, -1, 1, -0.68897367, -1.17758, 0.68897367, -0.68897367, -1.17758, -0.68897367, 0.89507365, -1, -1, 0.68897367, -1.17758, 0.68897367, 0.89507365, -1, 1, 0.89507365, -1, -1, 0.68897367, -1.17758, -0.68897367, 0.68897367, -1.17758, 0.68897367, -1, -1, -1, 0.68897367, -1.17758, -0.68897367, 0.89507365, -1, -1, -1, -1, -1, -0.68897367, -1.17758, -0.68897367, 0.68897367, -1.17758, -0.68897367, 0.68897367, -1.4930744, -0.68897367, 0.9151299, -1.7028307, 0.9151299, 0.68897367, -1.4930744, 0.68897367, 0.68897367, -1.4930744, -0.68897367, 0.9151299, -1.7028307, -0.9151299, 0.9151299, -1.7028307, 0.9151299, -0.68897367, -1.17758, 0.68897367, -0.68897367, -1.4930744, -0.68897367, -0.68897367, -1.17758, -0.68897367, -0.68897367, -1.17758, 0.68897367, -0.68897367, -1.4930744, 0.68897367, -0.68897367, -1.4930744, -0.68897367, 0.68897367, -1.17758, -0.68897367, 0.68897367, -1.4930744, 0.68897367, 0.68897367, -1.17758, 0.68897367, 0.68897367, -1.17758, -0.68897367, 0.68897367, -1.4930744, -0.68897367, 0.68897367, -1.4930744, 0.68897367, -0.68897367, -1.17758, -0.68897367, 0.68897367, -1.4930744, -0.68897367, 0.68897367, -1.17758, -0.68897367, -0.68897367, -1.17758, -0.68897367, -0.68897367, -1.4930744, -0.68897367, 0.68897367, -1.4930744, -0.68897367, -0.9151299, -1.7028307, -0.9151299, 0.9151299, -1.7028307, 0.9151299, 0.9151299, -1.7028307, -0.9151299, -0.9151299, -1.7028307, -0.9151299, -0.9151299, -1.7028307, 0.9151299, 0.9151299, -1.7028307, 0.9151299, -0.68897367, -1.4930744, -0.68897367, 0.9151299, -1.7028307, -0.9151299, 0.68897367, -1.4930744, -0.68897367, -0.68897367, -1.4930744, -0.68897367, -0.9151299, -1.7028307, -0.9151299, 0.9151299, -1.7028307, -0.9151299, 0.68897367, -1.4930744, 0.68897367, -0.9151299, -1.7028307, 0.9151299, -0.68897367, -1.4930744, 0.68897367, 0.68897367, -1.4930744, 0.68897367, 0.9151299, -1.7028307, 0.9151299, -0.9151299, -1.7028307, 0.9151299, -0.68897367, -1.4930744, 0.68897367, -0.9151299, -1.7028307, -0.9151299, -0.68897367, -1.4930744, -0.68897367, -0.68897367, -1.4930744, 0.68897367, -0.9151299, -1.7028307, 0.9151299, -0.9151299, -1.7028307, -0.9151299, 1, -0.85987777, 0.85987777, 0.9311289, -0.85987777, -0.85987777, 1, -0.85987777, -0.85987777, 1, -0.85987777, 0.85987777, 0.9311289, -0.85987777, 0.85987777, 0.9311289, -0.85987777, -0.85987777, 0.89507365, 1, 1, 1, -0.85987777, 0.85987777, 0.89507365, -1, 1, 0.89507365, 1, 1, 1, 0.85987777, 0.85987777, 1, -0.85987777, 0.85987777, 0.89507365, -1, -1, 1, 0.85987777, -0.85987777, 0.89507365, 1, -1, 0.89507365, -1, -1, 1, -0.85987777, -0.85987777, 1, 0.85987777, -0.85987777, 0.89507365, -1, 1, 1, -0.85987777, -0.85987777, 0.89507365, -1, -1, 0.89507365, -1, 1, 1, -0.85987777, 0.85987777, 1, -0.85987777, -0.85987777, 0.9311289, -0.85987777, -0.85987777, 0.9311289, 0.85987777, 0.85987777, 0.9311289, 0.85987777, -0.85987777, 0.9311289, -0.85987777, -0.85987777, 0.9311289, -0.85987777, 0.85987777, 0.9311289, 0.85987777, 0.85987777, 1, 0.85987777, 0.85987777, 0.9311289, -0.85987777, 0.85987777, 1, -0.85987777, 0.85987777, 1, 0.85987777, 0.85987777, 0.9311289, 0.85987777, 0.85987777, 0.9311289, -0.85987777, 0.85987777, 1, 0.85987777, -0.85987777, 0.9311289, 0.85987777, 0.85987777, 1, 0.85987777, 0.85987777, 1, 0.85987777, -0.85987777, 0.9311289, 0.85987777, -0.85987777, 0.9311289, 0.85987777, 0.85987777, 1, -0.85987777, -0.85987777, 0.9311289, 0.85987777, -0.85987777, 1, 0.85987777, -0.85987777, 1, -0.85987777, -0.85987777, 0.9311289, -0.85987777, -0.85987777, 0.9311289, 0.85987777, -0.85987777)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_k8w14"]
+size = Vector2(0.65, 0.65)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_7ehv7"]
+viewport_path = NodePath("tv/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_drksy"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_7ehv7")
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_nwchs"]
+sky_top_color = Color(0.29533064, 0.42737484, 0.771042, 1)
+sky_horizon_color = Color(0.5607668, 0.6544135, 0.84875077, 1)
+
+[sub_resource type="Sky" id="Sky_r0xan"]
+sky_material = SubResource("ProceduralSkyMaterial_nwchs")
+
+[sub_resource type="Environment" id="Environment_vha02"]
+background_mode = 2
+sky = SubResource("Sky_r0xan")
+
+[node name="MainMenu" type="Node3D" unique_id=1598068538 node_paths=PackedStringArray("main_menu_container", "continue_menu_button", "start_menu_button", "options_menu_button", "credits_button", "exit_menu_button", "options_menu_container", "game_options_menu_button", "audio_options_menu_button", "video_options_menu_button", "back_options_menu_button", "game_options_menu_container", "back_game_options_menu_button", "audio_options_menu_container", "back_audio_options_menu_button", "video_options_menu_container", "video_options_fullscreen_toggle_menu_button", "back_video_options_menu_button", "credits_menu_container", "back_credits_menu_button")]
+script = ExtResource("1_dgxna")
+main_menu_container = NodePath("CanvasLayer/CenterMenusContainer/CenterMainMenuContainer")
+continue_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/ContinueMenuButton")
+start_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/StartMenuButton")
+options_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/OptionsMenuButton")
+credits_button = NodePath("CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/CreditsMenuButton")
+exit_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/ExitMenuButton")
+options_menu_container = NodePath("CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer")
+game_options_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer/GameOptionsMenuButton")
+audio_options_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer/AudioOptionsMenuButton")
+video_options_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer/VideoOptionsMenuButton")
+back_options_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer/BackMenuButton")
+game_options_menu_container = NodePath("CanvasLayer/CenterMenusContainer/CenterGameOptionsMenuContainer")
+back_game_options_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer/BackMenuButton")
+audio_options_menu_container = NodePath("CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer")
+back_audio_options_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer/BackMenuButton")
+video_options_menu_container = NodePath("CanvasLayer/CenterMenusContainer/CenterVideoOptionsMenuContainer")
+video_options_fullscreen_toggle_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer/FullscreenToggleButton")
+back_video_options_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer/BackMenuButton")
+credits_menu_container = NodePath("CanvasLayer/CenterMenusContainer/CenterCreditsOptionsMenuContainer")
+back_credits_menu_button = NodePath("CanvasLayer/CenterMenusContainer/CenterCreditsOptionsMenuContainer/VBoxContainer/BackMenuButton")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=575347453]
+
+[node name="CenterMenusContainer" type="CenterContainer" parent="CanvasLayer" unique_id=323618516]
+offset_top = 2.0
+offset_right = 800.0
+offset_bottom = 602.0
+
+[node name="CenterMainMenuContainer" type="CenterContainer" parent="CanvasLayer/CenterMenusContainer" unique_id=986869317]
+layout_mode = 2
+theme = ExtResource("1_c0ymv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer" unique_id=41769692]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="MenuTitle" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=940388308 instance=ExtResource("3_5x4hn")]
+layout_mode = 2
+theme_override_constants/outline_size = 20
+text = "[center][color=#ff0000]T[/color][color=#ff7f00]o[/color][color=#ffff00]y[/color][color=#00ff00]s[/color][color=#0000ff]4[/color][color=#4b0082]U[/color][color=#9400d3]s[/color][/center]"
+
+[node name="ContinueMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=1991195594 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "CONTINUE GAME"
+
+[node name="StartMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=131115008 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "START NEW GAME"
+
+[node name="OptionsMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=2091668030 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="CreditsMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=877240880 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "CREDITS"
+
+[node name="ExitMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=156049495 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "QUIT GAME"
+
+[node name="CenterOptionsMenuContainer" type="CenterContainer" parent="CanvasLayer/CenterMenusContainer" unique_id=612136440]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_c0ymv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer" unique_id=181029096]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="OptionsTitle" parent="CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=214384340 instance=ExtResource("3_5x4hn")]
+layout_mode = 2
+
+[node name="GameOptionsMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=127369442 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "GAME"
+
+[node name="AudioOptionsMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=902411971 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "AUDIO"
+
+[node name="VideoOptionsMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=1690013550 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "VIDEO"
+
+[node name="BackMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=300019464 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "RETURN TO MAIN MENU"
+
+[node name="CenterGameOptionsMenuContainer" type="CenterContainer" parent="CanvasLayer/CenterMenusContainer" unique_id=1239833185]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_c0ymv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterMenusContainer/CenterGameOptionsMenuContainer" unique_id=1728103708]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="GameTitle" parent="CanvasLayer/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=1802188518 instance=ExtResource("3_5x4hn")]
+layout_mode = 2
+text = "[center]Game Options[/center]"
+
+[node name="DifficultyToggleButton" parent="CanvasLayer/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=1015740416 instance=ExtResource("5_7eey7")]
+visible = false
+layout_mode = 2
+text = "DIFFICULTY:"
+value_options = Array[String](["EASY", "NORMAL", "HARD"])
+value_id = 1
+settings_name = "difficulty"
+
+[node name="TutorialToggleButton" parent="CanvasLayer/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=223336301 instance=ExtResource("5_7eey7")]
+layout_mode = 2
+text = "TUTORIAL:"
+value_options = Array[String](["DISABLED", "ENABLED"])
+value_id = 1
+settings_name = "tutorial"
+
+[node name="BackMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=842669994 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "RETURN TO OPTIONS MENU"
+
+[node name="CenterAudioOptionsMenuContainer" type="CenterContainer" parent="CanvasLayer/CenterMenusContainer" unique_id=846122017]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_c0ymv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer" unique_id=41709082]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="AudioTitle" parent="CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=84789124 instance=ExtResource("3_5x4hn")]
+layout_mode = 2
+text = "[center]Audio Options[/center]"
+
+[node name="MasterVolumeSlider" parent="CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=1116323549 instance=ExtResource("7_vha02")]
+layout_mode = 2
+
+[node name="UIVolumeSlider" parent="CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=1862116381 instance=ExtResource("7_vha02")]
+layout_mode = 2
+text = "   UI Volume: "
+audio_bus_name = "UI"
+
+[node name="MusicVolumeSlider" parent="CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=732780702 instance=ExtResource("7_vha02")]
+layout_mode = 2
+text = "   Music Volume: "
+audio_bus_name = "Music"
+
+[node name="SFXVolumeSlider" parent="CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=786074102 instance=ExtResource("7_vha02")]
+layout_mode = 2
+text = "   SFX Volume: "
+audio_bus_name = "SFX"
+
+[node name="VoiceVolumeSlider" parent="CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=1960071891 instance=ExtResource("7_vha02")]
+layout_mode = 2
+text = "   Voice Volume: "
+audio_bus_name = "Voice"
+
+[node name="BackMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=1765179396 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "RETURN TO OPTIONS MENU"
+
+[node name="CenterVideoOptionsMenuContainer" type="CenterContainer" parent="CanvasLayer/CenterMenusContainer" unique_id=83996918]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_c0ymv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterMenusContainer/CenterVideoOptionsMenuContainer" unique_id=1669187237]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="VideoTitle" parent="CanvasLayer/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer" unique_id=964207229 instance=ExtResource("3_5x4hn")]
+layout_mode = 2
+text = "[center]Video Options[/center]"
+
+[node name="FullscreenToggleButton" parent="CanvasLayer/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer" unique_id=309081855 instance=ExtResource("5_7eey7")]
+layout_mode = 2
+value_options = Array[String](["WINDOWED", "FULLSCREEN"])
+
+[node name="BackMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer" unique_id=1033767630 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "RETURN TO OPTIONS MENU"
+
+[node name="CenterCreditsOptionsMenuContainer" type="CenterContainer" parent="CanvasLayer/CenterMenusContainer" unique_id=1536194147]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_c0ymv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/CenterMenusContainer/CenterCreditsOptionsMenuContainer" unique_id=2086683417]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="CreditsTitle" parent="CanvasLayer/CenterMenusContainer/CenterCreditsOptionsMenuContainer/VBoxContainer" unique_id=898679233 instance=ExtResource("3_5x4hn")]
+layout_mode = 2
+text = "[center]Credits[/center]"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/CenterMenusContainer/CenterCreditsOptionsMenuContainer/VBoxContainer" unique_id=884285159]
+layout_mode = 2
+theme = ExtResource("1_c0ymv")
+bbcode_enabled = true
+text = "[b]Programming:[/b] ShrikeGames
+[b]Art:[/b]  ShrikeGames
+[b]3D Modeling:[/b]  ShrikeGames
+[b]Voice Acting:[/b]  ShrikeGames
+[b]Music:[/b]  ShrikeGames
+[b]SFX:[/b]  Pixabay"
+fit_content = true
+scroll_active = false
+
+[node name="BackMenuButton" parent="CanvasLayer/CenterMenusContainer/CenterCreditsOptionsMenuContainer/VBoxContainer" unique_id=2006259734 instance=ExtResource("2_2lj3x")]
+layout_mode = 2
+text = "RETURN TO OPTIONS MENU"
+
+[node name="wall" parent="." unique_id=2052206244 instance=ExtResource("7_nwchs")]
+transform = Transform3D(3.85, 0, 0, 0, 3.85, 0, 0, 0, 3.85, -0.70534396, -0.6918705, -0.054164886)
+
+[node name="tv" type="Node3D" parent="." unique_id=138553790 node_paths=PackedStringArray("on_camera_spot")]
+script = ExtResource("7_7ehv7")
+on_camera_spot = NodePath("SubViewport/Camera3D/OnCameraSpot")
+
+[node name="SubViewport" type="SubViewport" parent="tv" unique_id=2067885499]
+transparent_bg = true
+size = Vector2i(200, 200)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="tv/SubViewport" unique_id=961194634]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.4231536, 13.728968, 0)
+
+[node name="Camera3D" type="Camera3D" parent="tv/SubViewport" unique_id=1299258228]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 13.728968, 0)
+
+[node name="OnCameraSpot" type="Node3D" parent="tv/SubViewport/Camera3D" unique_id=119725773]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.6129028e-10, -0.16701508, 0.010553092)
+
+[node name="ElfBase" parent="tv/SubViewport/Camera3D/OnCameraSpot" unique_id=2077522736 instance=ExtResource("8_0xgwd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.80762506, 0.25416374, -0.085636854)
+freeze = true
+
+[node name="Hat" parent="tv/SubViewport/Camera3D/OnCameraSpot/ElfBase" unique_id=681153599 instance=ExtResource("9_v5qma")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20024014, 0)
+freeze = true
+
+[node name="rudolph" parent="tv/SubViewport/Camera3D/OnCameraSpot" unique_id=339795602 instance=ExtResource("10_nwchs")]
+transform = Transform3D(0.72161525, 0, -0.69229436, 0, 1, 0, 0.69229436, 0, 0.72161525, -0.76215756, 0, 0)
+
+[node name="Ball" type="RigidBody3D" parent="tv/SubViewport/Camera3D/OnCameraSpot/rudolph" unique_id=1940085375]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32675213, 0.34129143, -7.015467e-05)
+collision_layer = 7
+collision_mask = 7
+freeze = true
+script = ExtResource("11_r0xan")
+emits_light = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="tv/SubViewport/Camera3D/OnCameraSpot/rudolph/Ball" unique_id=1529548723]
+transform = Transform3D(4.3711392e-08, 4.3711385e-08, 1, -4.3711385e-08, -1, 4.371139e-08, 1, -4.371139e-08, -4.371139e-08, 0, 0, 0)
+shape = SubResource("SphereShape3D_7w56u")
+
+[node name="ball" type="Node3D" parent="tv/SubViewport/Camera3D/OnCameraSpot/rudolph/Ball" unique_id=1862265197]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="tv/SubViewport/Camera3D/OnCameraSpot/rudolph/Ball/ball" unique_id=74813274]
+mesh = SubResource("SphereMesh_yuvd1")
+surface_material_override/0 = SubResource("StandardMaterial3D_6c4b7")
+
+[node name="tv" type="MeshInstance3D" parent="tv" unique_id=2053730864]
+transform = Transform3D(0.3622222, 0, -0.09705714, 0, 0.375, 0, 0.09705714, 0, 0.3622222, 0.6286952, 0.6401009, -0.9309245)
+mesh = SubResource("ArrayMesh_n8wcq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="tv/tv" unique_id=1021880104]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="tv/tv/StaticBody3D" unique_id=561887910]
+shape = SubResource("ConcavePolygonShape3D_o54y5")
+
+[node name="Screen" type="MeshInstance3D" parent="tv/tv" unique_id=1604236268]
+transform = Transform3D(-1.16563704e-07, 2.6666667, 0, 1.16563704e-07, 5.0951615e-15, -2.6666667, -2.6666667, -1.16563704e-07, -1.16563704e-07, 0.9440856, -0.00013363361, 0.00020598373)
+mesh = SubResource("PlaneMesh_k8w14")
+surface_material_override/0 = SubResource("StandardMaterial3D_drksy")
+
+[node name="photo" parent="tv" unique_id=1766602788 instance=ExtResource("13_0xgwd")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0.8810519, 0, 0.7670115)
+
+[node name="desk" parent="tv" unique_id=1208304317 instance=ExtResource("14_v5qma")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.7624537, -0.7690176, -0.5068417)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=374958689]
+environment = SubResource("Environment_vha02")
+
+[node name="Player" parent="." unique_id=433922958 instance=ExtResource("16_jukig")]
+process_mode = 4
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.3776577, -0.37854955, 0)
+capture_mouse = false
+
+[node name="Intercom" parent="." unique_id=647862483 node_paths=PackedStringArray("player") instance=ExtResource("16_r0xan")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.42448092, 1.7235694, 0.6960094)
+player = NodePath("../Player")
