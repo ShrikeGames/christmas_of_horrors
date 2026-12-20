@@ -17,7 +17,7 @@ signal play_voice_line
 # int id
 signal trigger_event
 
-var save_file_location: String = "user://save_data_v2.json"
+var save_file_location: String = "user://save_data_v4.json"
 var CHEVRON_LEFT:String = "<"
 var CHEVRON_RIGHT:String = ">"
 
@@ -79,6 +79,50 @@ var dialogue: Dictionary = {
 		"subtitle": "Do not under any circumstance listen to any toys you believe to be talking. It is a fairly common symptom of stress.",
 		"voice_line": "res://assets/audio/dialogue/event_2.wav",
 	},
+	"delivery_1": {
+		"subtitle": "Oh... are you sure that's correct?",
+		"voice_line": "res://assets/audio/dialogue/delivery_1.wav",
+	},
+	"delivery_2": {
+		"subtitle": "Well, no pressure but 38% of employees have already finished 4 complete toys by now.",
+		"voice_line": "res://assets/audio/dialogue/delivery_2.wav",
+	},
+	"delivery_3": {
+		"subtitle": "I'm sure at least some poor child will enjoy that one.",
+		"voice_line": "res://assets/audio/dialogue/delivery_3.wav",
+	},
+	"colour_1": {
+		"subtitle": "Lovely colour choice, although I cannot tell if you're colour blind or not.",
+		"voice_line": "res://assets/audio/dialogue/colour_1.wav",
+	},
+	"colour_2": {
+		"subtitle": "Before I comment any further I'll let you cook.",
+		"voice_line": "res://assets/audio/dialogue/colour_2.wav",
+	},
+	"colour_3": {
+		"subtitle": "Don't mind me, I'm just taking notes.",
+		"voice_line": "res://assets/audio/dialogue/colour_3.wav",
+	},
+	"idle_1": {
+		"subtitle": "I can't help but notice you're not doing anything. Are you unwell?",
+		"voice_line": "res://assets/audio/dialogue/idle_1.wav",
+	},
+	"idle_2": {
+		"subtitle": "And so Employee 67-213 proceeded to do absolutely nothing of value to anyone. Oh, sorry I was bored and got narrating.",
+		"voice_line": "res://assets/audio/dialogue/idle_2.wav",
+	},
+	"intercom_hit_1": {
+		"subtitle": "Kindly watch where you are swinging those around, you hit me.",
+		"voice_line": "res://assets/audio/dialogue/intercom_hit_1.wav",
+	},
+	"intercom_hit_2": {
+		"subtitle": "Now now this is the second time. Little Timmy is going to get punished if you keep this up.",
+		"voice_line": "res://assets/audio/dialogue/intercom_hit_2.wav",
+	},
+	"intercom_hit_3": {
+		"subtitle": "It is clear to me you are intentionally assaulting me. At this rate you will not have a family to return to this Christmas.",
+		"voice_line": "res://assets/audio/dialogue/intercom_hit_3.wav",
+	}
 	
 }
 var sfx: Dictionary = {
@@ -99,7 +143,16 @@ var DEFAULT_SAVE_DATA:Dictionary = {
 		"3": false,
 		"4": false,
 		"5": false,
-		"6": false
+		"6": false,
+		"d1": false,
+		"d2": false,
+		"d3": false,
+		"c1": false,
+		"c2": false,
+		"c3": false,
+		"i1": false,
+		"i2": false
+		
 	},
 	"settings": {
 		"toggles": {

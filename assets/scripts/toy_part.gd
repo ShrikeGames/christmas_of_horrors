@@ -54,3 +54,4 @@ func _process(_delta: float) -> void:
 			target_point = null
 			follow_mouse = false
 			Global.dropped_toy_part.emit(self)
+	

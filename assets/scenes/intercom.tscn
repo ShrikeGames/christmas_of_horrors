@@ -11,6 +11,9 @@ radius = 0.2461996
 [sub_resource type="BoxShape3D" id="BoxShape3D_8vm3o"]
 size = Vector3(0.17749023, 0.7949829, 0.5184326)
 
+[sub_resource type="SphereShape3D" id="SphereShape3D_6ydv4"]
+radius = 0.55599403
+
 [node name="Intercom" type="RigidBody3D" unique_id=647862483 node_paths=PackedStringArray("eye", "voice_audio_player")]
 collision_layer = 3
 collision_mask = 3
@@ -48,5 +51,14 @@ stream = ExtResource("4_6ydv4")
 autoplay = true
 bus = &"Music"
 
+[node name="Area3D" type="Area3D" parent="." unique_id=897841226]
+collision_layer = 130
+collision_mask = 130
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=975225602]
+shape = SubResource("SphereShape3D_6ydv4")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="finished" from="AudioStreamPlayer3D" to="." method="_on_audio_stream_player_3d_finished"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

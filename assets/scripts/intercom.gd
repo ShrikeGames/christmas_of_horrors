@@ -20,6 +20,8 @@ var linger_timer: float = 0.0
 var bob_time: float = 0.0
 var heard_dialogue:Array[String] = []
 var queued_dialogue:Array[String] = []
+var times_attacked:int = 0
+
 func _ready() -> void:
 	gravity_scale = 0.0
 	lock_rotation = true
@@ -94,3 +96,16 @@ func _on_audio_stream_player_3d_finished() -> void:
 		_start_voice_line(queued_dialogue.pop_front())
 	else:
 		voice_audio_player.stop()
+
+
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	if body is ToyPart:
+		times_attacked += 1
+		if times_attacked == 1:
+			Global.play_voice_line.emit(["intercom_hit_1"])
+		elif times_attacked == 2:
+			Global.play_voice_line.emit(["intercom_hit_2"])
+		elif times_attacked == 3:
+			Global.play_voice_line.emit(["intercom_hit_3"])
+	

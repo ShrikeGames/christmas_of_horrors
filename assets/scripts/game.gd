@@ -13,6 +13,10 @@ var delivered_toys: Array[ToyPart] = []
 @export var knife_scale: float = 3.4
 @export var knife_rotation: Vector3 = Vector3(-90, 0, 0)
 @export var end_scene:String = "res://assets/scenes/end.tscn"
+
+var idle_time:float = -30.0
+var times_caught_idle:int = 1
+
 var simple_colours: Array[Color] = [
 	Color.RED,
 	Color.BLUE,
@@ -234,26 +238,35 @@ func _spawn_knife_elf() -> ToyPart:
 func _coloured_toy_part(toy_part: ToyPart, colour: Color):
 	if toy_part.auto_attach:
 		return
-	
+	idle_time = 0.0
 	print("_coloured_toy_part ", toy_part, colour)
 	if Global.save_data["settings"]["toggles"]["tutorial"]:
 		Global.play_voice_line.emit(["tut_step_2", "tut_step_3"])
-	if Global.save_data["toys_delivered"] == 5 and not Global.save_data["events"]["4"]:
+	elif Global.save_data["toys_delivered"] >= 5 and not Global.save_data["events"]["4"]:
 		Global.trigger_event.emit(4)
 		Global.save_data["events"]["4"] = true
+	elif Global.save_data["toys_delivered"] >= 2 and not Global.save_data["events"]["c1"]:
+		Global.play_voice_line.emit(["colour_1"])
+		Global.save_data["events"]["c1"] = true
+	elif Global.save_data["toys_delivered"] >= 3 and Global.save_data["events"]["c1"] and not Global.save_data["events"]["c2"]:
+		Global.play_voice_line.emit(["colour_2"])
+		Global.save_data["events"]["c2"] = true
+	elif Global.save_data["toys_delivered"] >= 4 and Global.save_data["events"]["c2"] and not Global.save_data["events"]["c3"]:
+		Global.play_voice_line.emit(["colour_3"])
+		Global.save_data["events"]["c3"] = true
 	
-	pass
 
 func _attached_toy_part(toy_part: ToyPart):
 	if toy_part.auto_attach:
 		return
-	
+	idle_time = 0.0
 	print("_attached_toy_part ", toy_part)
 	pass
 	
 func _picked_up_toy_part(toy_part: ToyPart):
 	print("_picked_up_toy_part ", toy_part)
-	if Global.save_data["toys_delivered"] == 3 and not Global.save_data["events"]["3"]:
+	idle_time = 0.0
+	if Global.save_data["toys_delivered"] >= 3 and not Global.save_data["events"]["3"]:
 		Global.trigger_event.emit(3)
 		Global.save_data["events"]["3"] = true
 	if toy_part.end_trigger:
@@ -262,27 +275,39 @@ func _picked_up_toy_part(toy_part: ToyPart):
 	
 func _dropped_toy_part(toy_part: ToyPart):
 	print("_dropped_toy_part ", toy_part)
+	idle_time = 0.0
 	pass
 	
 func _delivered_toy_part(toy_part: ToyPart):
 	print("_delivered_toy_part ", toy_part)
+	idle_time = 0.0
 	next_part_id = wrapi(next_part_id + 1, 0, len(request_parts))
 	_update_tv(next_part_id)
 	if Global.save_data["settings"]["toggles"]["tutorial"]:
 		Global.play_voice_line.emit(["tut_step_4", "tut_step_5"])
 	
 	Global.save_data["toys_delivered"] += 1
-	if Global.save_data["toys_delivered"] == 2 and not Global.save_data["events"]["1"]:
+	if Global.save_data["toys_delivered"] >= 2 and not Global.save_data["events"]["1"]:
 		Global.trigger_event.emit(1)
 		Global.save_data["events"]["1"] = true
-	elif Global.save_data["toys_delivered"] == 4 and not Global.save_data["events"]["2"]:
+	elif Global.save_data["toys_delivered"] >= 4 and not Global.save_data["events"]["2"]:
 		Global.trigger_event.emit(2)
 		Global.save_data["events"]["2"] = true
+	elif Global.save_data["toys_delivered"] >= 2 and not Global.save_data["events"]["d1"]:
+		Global.play_voice_line.emit(["delivery_1"])
+		Global.save_data["events"]["d1"] = true
+	elif Global.save_data["toys_delivered"] >= 3 and Global.save_data["events"]["d1"] and not Global.save_data["events"]["d2"]:
+		Global.play_voice_line.emit(["delivery_2"])
+		Global.save_data["events"]["d2"] = true
+	elif Global.save_data["toys_delivered"] >= 4 and Global.save_data["events"]["d2"] and not Global.save_data["events"]["d3"]:
+		Global.play_voice_line.emit(["delivery_3"])
+		Global.save_data["events"]["d3"] = true
+	
 	
 func _on_delivery_area_body_entered(body: Node3D) -> void:
 	if not body is ToyPart:
 		return
-	
+	idle_time = 0.0
 	if not body.toy:
 		print("tried to deliver non toy")
 		Global.play_voice_line.emit(["non_toy"])
@@ -333,3 +358,17 @@ func _transform_relative_to(node: Node3D, ancestor: Node3D) -> Transform3D:
 		result = current.transform * result
 		current = current.get_parent() as Node3D
 	return result
+	
+func _process(delta: float) -> void:
+	idle_time += delta
+	if idle_time >= 30.0:
+		times_caught_idle +=1
+		if times_caught_idle >= 1 and not Global.save_data["events"]["i1"]:
+			Global.play_voice_line.emit(["idle_1"])
+			Global.save_data["events"]["i1"] = true
+		elif times_caught_idle >= 2 and Global.save_data["events"]["i1"] and not Global.save_data["events"]["i2"]:
+			Global.play_voice_line.emit(["idle_2"])
+			Global.save_data["events"]["21"] = true
+		# grace period
+		idle_time = -30.0
+		
