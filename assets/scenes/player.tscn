@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://csko0f3w8g5tx" path="res://assets/scripts/player.gd" id="1_rwm0n"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7ngg0"]
-radius = 0.35888672
+radius = 0.20214844
 height = 1.425293
 
 [node name="Player" type="CharacterBody3D" unique_id=433922958 node_paths=PackedStringArray("head", "raycast", "target_point")]

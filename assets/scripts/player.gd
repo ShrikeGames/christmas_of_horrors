@@ -3,11 +3,11 @@ class_name Player
 
 const SPEED: float = 1.5
 const MOUSE_TURN: float = 0.05
-@export var mouse_sensitivity: float = 0.15
+var mouse_sensitivity: float = 0.15
 @export var turn_vertical_min: float = -1.5
 @export var turn_vertical_max: float = 0.65
 var target_distance: float = 1.0
-@export var min_hold_distance: float = 0.45
+@export var min_hold_distance: float = 0.65
 @export var max_hold_distance: float = 1.5
 @export var scroll_step: float = 0.1
 
@@ -17,8 +17,13 @@ var target_distance: float = 1.0
 @export var capture_mouse:bool = true
 
 func _ready() -> void:
+	self.mouse_sensitivity = Global.save_data["settings"]["controls"]["mouse_sens"]
 	if capture_mouse:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	Global.mouse_sens_changed.connect(_mouse_sens_changed)
+
+func _mouse_sens_changed(sens:float) -> void:
+	mouse_sensitivity = sens
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("scroll_up"):
@@ -29,10 +34,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not event is InputEventMouseMotion:
 		return
-	var motion: Vector2 = (event as InputEventMouseMotion).relative * MOUSE_TURN * mouse_sensitivity
-	self.rotation.y -= motion.x
-	var pitch: float = motion.y * -1.0
-	self.head.rotation.x = clampf(self.head.rotation.x + pitch, self.turn_vertical_min, self.turn_vertical_max)
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var motion: Vector2 = (event as InputEventMouseMotion).relative * MOUSE_TURN * mouse_sensitivity
+		self.rotation.y -= motion.x
+		var pitch: float = motion.y * -1.0
+		self.head.rotation.x = clampf(self.head.rotation.x + pitch, self.turn_vertical_min, self.turn_vertical_max)
 	
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("activate"):
@@ -43,10 +49,7 @@ func _process(_delta: float) -> void:
 			toy_part.follow_mouse = true
 			Global.picked_up_toy_part.emit(toy_part)
 	if Input.is_action_just_pressed("toggle_mouse"):
-		if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		Global.toggle_menu.emit()
 	
 func set_hold_distance(distance: float) -> void:
 	target_distance = clampf(distance, min_hold_distance, max_hold_distance)

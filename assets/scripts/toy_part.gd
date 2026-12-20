@@ -13,6 +13,7 @@ var current_colour: Color
 var past_colours: Array[Color] = []
 @export var emits_light: bool = false
 var end_trigger:bool = false
+var lifetime:float = 0.0
 func change_colour(colour: Color):
 	if colour == Color.WHITE:
 		return
@@ -34,6 +35,11 @@ func change_colour(colour: Color):
 
 func _ready() -> void:
 	default_gravity_scale = gravity_scale
+	self.body_entered.connect(_body_entered_event)
+
+func _body_entered_event(body:Node) -> void:
+	if lifetime > 1.0:
+		Global.object_collided.emit(self, body)
 
 func _physics_process(delta: float) -> void:
 	if not follow_mouse or not target_point:
@@ -46,7 +52,8 @@ func _physics_process(delta: float) -> void:
 	angular_velocity = angular_velocity.lerp(Vector3.ZERO, clampf(held_angular_damping * delta, 0.0, 1.0))
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	lifetime += delta
 	if not follow_mouse:
 		return
 	if target_point:

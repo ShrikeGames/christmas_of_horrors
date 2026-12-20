@@ -122,6 +122,8 @@ size = Vector3(0.106933594, 0.047828674, 0.1423645)
 [node name="CarBase" type="RigidBody3D" unique_id=2077522736]
 collision_layer = 3
 collision_mask = 3
+contact_monitor = true
+max_contacts_reported = 4
 linear_damp = 1.0
 angular_damp = 17.832
 script = ExtResource("1_6hn0r")

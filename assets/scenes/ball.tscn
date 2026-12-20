@@ -15,6 +15,8 @@ emission_enabled = true
 [node name="Ball" type="RigidBody3D" unique_id=2077522736]
 collision_layer = 7
 collision_mask = 7
+contact_monitor = true
+max_contacts_reported = 4
 script = ExtResource("1_rtmh2")
 emits_light = true
 

@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://ckgt65x313f44"]
+
+[ext_resource type="Theme" uid="uid://cvbr13mu1wmpr" path="res://assets/system/menu/assets/themes/menu_theme.tres" id="1_abfgk"]
+[ext_resource type="Script" uid="uid://db08qrkxgo1wp" path="res://assets/system/menu/scripts/main_menu.gd" id="1_ns1xv"]
+[ext_resource type="Texture2D" uid="uid://bl737xonw14uh" path="res://assets/art/logo.png" id="2_58g7k"]
+[ext_resource type="PackedScene" uid="uid://bsss805hi0wes" path="res://assets/system/menu/scenes/menu_title.tscn" id="2_ns1xv"]
+[ext_resource type="PackedScene" uid="uid://m34pi88kuk80" path="res://assets/system/menu/scenes/menu_button.tscn" id="3_58g7k"]
+[ext_resource type="PackedScene" uid="uid://bg5ltcnyfa3yd" path="res://assets/system/menu/scenes/menu_toggle_button.tscn" id="4_oeqrx"]
+[ext_resource type="PackedScene" uid="uid://fo3mc7n2vn6" path="res://assets/system/menu/scenes/menu_volume_slider.tscn" id="5_ogats"]
+[ext_resource type="Script" uid="uid://c28k34pyhcjnx" path="res://assets/system/menu/scripts/menu_settings_slider.gd" id="6_lrvql"]
+
+[node name="MainMenu" type="Node3D" unique_id=234998340 node_paths=PackedStringArray("main_menu_container", "continue_menu_button", "start_menu_button", "options_menu_button", "credits_button", "exit_menu_button", "options_menu_container", "game_options_menu_button", "audio_options_menu_button", "video_options_menu_button", "back_options_menu_button", "game_options_menu_container", "back_game_options_menu_button", "audio_options_menu_container", "back_audio_options_menu_button", "video_options_menu_container", "video_options_fullscreen_toggle_menu_button", "back_video_options_menu_button", "credits_menu_container", "back_credits_menu_button", "canvas")]
+script = ExtResource("1_ns1xv")
+main_menu_container = NodePath("MenuCanvas/CenterMenusContainer/CenterMainMenuContainer")
+continue_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/ContinueMenuButton")
+start_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/StartMenuButton")
+options_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/OptionsMenuButton")
+credits_button = NodePath("MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/CreditsMenuButton")
+exit_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer/ExitMenuButton")
+options_menu_container = NodePath("MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer")
+game_options_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer/GameOptionsMenuButton")
+audio_options_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer/AudioOptionsMenuButton")
+video_options_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer/VideoOptionsMenuButton")
+back_options_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer/BackMenuButton")
+game_options_menu_container = NodePath("MenuCanvas/CenterMenusContainer/CenterGameOptionsMenuContainer")
+back_game_options_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer/BackMenuButton")
+audio_options_menu_container = NodePath("MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer")
+back_audio_options_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer/BackMenuButton")
+video_options_menu_container = NodePath("MenuCanvas/CenterMenusContainer/CenterVideoOptionsMenuContainer")
+video_options_fullscreen_toggle_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer/FullscreenToggleButton")
+back_video_options_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer/BackMenuButton")
+credits_menu_container = NodePath("MenuCanvas/CenterMenusContainer/CenterCreditsOptionsMenuContainer")
+back_credits_menu_button = NodePath("MenuCanvas/CenterMenusContainer/CenterCreditsOptionsMenuContainer/VBoxContainer/BackMenuButton")
+canvas = NodePath("MenuCanvas")
+
+[node name="MenuCanvas" type="CanvasLayer" parent="." unique_id=22320311]
+
+[node name="CenterMenusContainer" type="CenterContainer" parent="MenuCanvas" unique_id=603369853]
+offset_top = 2.0
+offset_right = 800.0
+offset_bottom = 602.0
+
+[node name="CenterMainMenuContainer" type="CenterContainer" parent="MenuCanvas/CenterMenusContainer" unique_id=1618704953]
+layout_mode = 2
+theme = ExtResource("1_abfgk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuCanvas/CenterMenusContainer/CenterMainMenuContainer" unique_id=639505152]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="MenuTitle" parent="MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=940388308 instance=ExtResource("2_ns1xv")]
+layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 44
+text = "
+
+"
+
+[node name="Logo" type="Sprite2D" parent="MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=2121516628]
+position = Vector2(229, 68)
+scale = Vector2(0.197, 0.197)
+texture = ExtResource("2_58g7k")
+
+[node name="ContinueMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=1991195594 instance=ExtResource("3_58g7k")]
+visible = false
+layout_mode = 2
+text = "CONTINUE GAME"
+
+[node name="StartMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=2078875176 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "PLAY"
+
+[node name="OptionsMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=1068469 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="CreditsMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=270408442 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "CREDITS"
+
+[node name="ExitMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterMainMenuContainer/VBoxContainer" unique_id=265711997 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "QUIT GAME"
+
+[node name="CenterOptionsMenuContainer" type="CenterContainer" parent="MenuCanvas/CenterMenusContainer" unique_id=1758580365]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_abfgk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer" unique_id=1131478052]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="OptionsTitle" parent="MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=379718605 instance=ExtResource("2_ns1xv")]
+layout_mode = 2
+
+[node name="GameOptionsMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=306848311 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "GAME"
+
+[node name="AudioOptionsMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=385613329 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "AUDIO"
+
+[node name="VideoOptionsMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=174309804 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "VIDEO"
+
+[node name="BackMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterOptionsMenuContainer/VBoxContainer" unique_id=1850373101 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "RETURN TO MAIN MENU"
+
+[node name="CenterGameOptionsMenuContainer" type="CenterContainer" parent="MenuCanvas/CenterMenusContainer" unique_id=1546280392]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_abfgk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuCanvas/CenterMenusContainer/CenterGameOptionsMenuContainer" unique_id=505319993]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="GameTitle" parent="MenuCanvas/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=1556301133 instance=ExtResource("2_ns1xv")]
+layout_mode = 2
+text = "[center]Game Options[/center]"
+
+[node name="DifficultyToggleButton" parent="MenuCanvas/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=1352163083 instance=ExtResource("4_oeqrx")]
+visible = false
+layout_mode = 2
+text = "DIFFICULTY:"
+value_options = Array[String](["EASY", "NORMAL", "HARD"])
+value_id = 1
+settings_name = "difficulty"
+
+[node name="MouseSensSlider" parent="MenuCanvas/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=1116323549 instance=ExtResource("5_ogats")]
+layout_mode = 2
+text = "   Mouse Sensitivity: "
+script = ExtResource("6_lrvql")
+
+[node name="TutorialToggleButton" parent="MenuCanvas/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=177985346 instance=ExtResource("4_oeqrx")]
+layout_mode = 2
+text = "TUTORIAL:"
+value_options = Array[String](["DISABLED", "ENABLED"])
+value_id = 1
+settings_name = "tutorial"
+
+[node name="BackMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterGameOptionsMenuContainer/VBoxContainer" unique_id=935833809 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "RETURN TO OPTIONS MENU"
+
+[node name="CenterAudioOptionsMenuContainer" type="CenterContainer" parent="MenuCanvas/CenterMenusContainer" unique_id=445063821]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_abfgk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer" unique_id=1058806546]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="AudioTitle" parent="MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=2124146630 instance=ExtResource("2_ns1xv")]
+layout_mode = 2
+text = "[center]Audio Options[/center]"
+
+[node name="MasterVolumeSlider" parent="MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=590390808 instance=ExtResource("5_ogats")]
+layout_mode = 2
+
+[node name="UIVolumeSlider" parent="MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=1547346259 instance=ExtResource("5_ogats")]
+layout_mode = 2
+text = "   UI Volume: "
+audio_bus_name = "UI"
+
+[node name="MusicVolumeSlider" parent="MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=376316479 instance=ExtResource("5_ogats")]
+layout_mode = 2
+text = "   Music Volume: "
+audio_bus_name = "Music"
+
+[node name="SFXVolumeSlider" parent="MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=1576347881 instance=ExtResource("5_ogats")]
+layout_mode = 2
+text = "   SFX Volume: "
+audio_bus_name = "SFX"
+
+[node name="VoiceVolumeSlider" parent="MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=1606280630 instance=ExtResource("5_ogats")]
+layout_mode = 2
+text = "   Voice Volume: "
+audio_bus_name = "Voice"
+
+[node name="BackMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterAudioOptionsMenuContainer/VBoxContainer" unique_id=5126734 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "RETURN TO OPTIONS MENU"
+
+[node name="CenterVideoOptionsMenuContainer" type="CenterContainer" parent="MenuCanvas/CenterMenusContainer" unique_id=1267084523]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_abfgk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuCanvas/CenterMenusContainer/CenterVideoOptionsMenuContainer" unique_id=431626189]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="VideoTitle" parent="MenuCanvas/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer" unique_id=1640461441 instance=ExtResource("2_ns1xv")]
+layout_mode = 2
+text = "[center]Video Options[/center]"
+
+[node name="FullscreenToggleButton" parent="MenuCanvas/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer" unique_id=1944045496 instance=ExtResource("4_oeqrx")]
+layout_mode = 2
+value_options = Array[String](["WINDOWED", "FULLSCREEN"])
+
+[node name="BackMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterVideoOptionsMenuContainer/VBoxContainer" unique_id=1499095432 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "RETURN TO OPTIONS MENU"
+
+[node name="CenterCreditsOptionsMenuContainer" type="CenterContainer" parent="MenuCanvas/CenterMenusContainer" unique_id=879242541]
+visible = false
+layout_mode = 2
+theme = ExtResource("1_abfgk")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuCanvas/CenterMenusContainer/CenterCreditsOptionsMenuContainer" unique_id=433621832]
+custom_minimum_size = Vector2(0, 600)
+layout_mode = 2
+
+[node name="CreditsTitle" parent="MenuCanvas/CenterMenusContainer/CenterCreditsOptionsMenuContainer/VBoxContainer" unique_id=1351182309 instance=ExtResource("2_ns1xv")]
+layout_mode = 2
+text = "[center]Credits[/center]"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MenuCanvas/CenterMenusContainer/CenterCreditsOptionsMenuContainer/VBoxContainer" unique_id=2044673385]
+layout_mode = 2
+theme = ExtResource("1_abfgk")
+bbcode_enabled = true
+text = "[b]Programming:[/b] ShrikeGames
+[b]Art:[/b]  ShrikeGames
+[b]3D Modeling:[/b]  ShrikeGames
+[b]Voice Acting:[/b]  ShrikeGames
+[b]Music:[/b]  ShrikeGames
+[b]SFX:[/b]  Pixabay"
+fit_content = true
+scroll_active = false
+
+[node name="BackMenuButton" parent="MenuCanvas/CenterMenusContainer/CenterCreditsOptionsMenuContainer/VBoxContainer" unique_id=373728852 instance=ExtResource("3_58g7k")]
+layout_mode = 2
+text = "RETURN TO OPTIONS MENU"

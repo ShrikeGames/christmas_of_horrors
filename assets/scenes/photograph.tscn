@@ -52,6 +52,8 @@ shadow_mesh = SubResource("ArrayMesh_7odwo")
 [node name="photograph" type="RigidBody3D" unique_id=2077522736]
 collision_layer = 129
 collision_mask = 129
+contact_monitor = true
+max_contacts_reported = 4
 script = ExtResource("1_80h1j")
 toy = false
 

@@ -160,6 +160,7 @@ func _ready() -> void:
 	Global.dropped_toy_part.connect(_dropped_toy_part)
 	Global.delivered_toy_part.connect(_delivered_toy_part)
 	Global.trigger_event.connect(_trigger_event)
+	Global.object_collided.connect(_object_collided)
 	_update_tv(next_part_id)
 	print(Global.save_data["settings"]["toggles"]["tutorial"])
 	if Global.save_data["settings"]["toggles"]["tutorial"] == 1:
@@ -240,18 +241,20 @@ func _coloured_toy_part(toy_part: ToyPart, colour: Color):
 		return
 	idle_time = 0.0
 	print("_coloured_toy_part ", toy_part, colour)
+	_play_sfx("splash_%d"%[randi_range(1,6)], toy_part.global_position)
 	if Global.save_data["settings"]["toggles"]["tutorial"]:
 		Global.play_voice_line.emit(["tut_step_2", "tut_step_3"])
-	elif Global.save_data["toys_delivered"] >= 5 and not Global.save_data["events"]["4"]:
+	
+	if Global.save_data["toys_delivered"] >= 5 and not Global.save_data["events"]["4"]:
 		Global.trigger_event.emit(4)
 		Global.save_data["events"]["4"] = true
-	elif Global.save_data["toys_delivered"] >= 2 and not Global.save_data["events"]["c1"]:
+	elif Global.save_data["toys_delivered"] >= 1 and not Global.save_data["events"]["c1"]:
 		Global.play_voice_line.emit(["colour_1"])
 		Global.save_data["events"]["c1"] = true
-	elif Global.save_data["toys_delivered"] >= 3 and Global.save_data["events"]["c1"] and not Global.save_data["events"]["c2"]:
+	elif Global.save_data["toys_delivered"] >= 2 and Global.save_data["events"]["c1"] and not Global.save_data["events"]["c2"]:
 		Global.play_voice_line.emit(["colour_2"])
 		Global.save_data["events"]["c2"] = true
-	elif Global.save_data["toys_delivered"] >= 4 and Global.save_data["events"]["c2"] and not Global.save_data["events"]["c3"]:
+	elif Global.save_data["toys_delivered"] >= 3 and Global.save_data["events"]["c2"] and not Global.save_data["events"]["c3"]:
 		Global.play_voice_line.emit(["colour_3"])
 		Global.save_data["events"]["c3"] = true
 	
@@ -372,3 +375,5 @@ func _process(delta: float) -> void:
 		# grace period
 		idle_time = -30.0
 		
+func _object_collided(toy:RigidBody3D, _body:Node):
+	_play_sfx("clack_%d"%[randi_range(1,6)], toy.global_position, -30.0)

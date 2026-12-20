@@ -7,6 +7,7 @@ class_name MainMenu
 
 @export_category("Main Menu")
 @export var main_menu_container:CenterContainer
+@export var hide_menu_canvas_button:MainMenuButton
 @export var continue_menu_button:MainMenuButton
 @export var start_menu_button:MainMenuButton
 @export var options_menu_button:MainMenuButton
@@ -37,18 +38,25 @@ class_name MainMenu
 @export var credits_menu_container:CenterContainer
 @export var back_credits_menu_button:MainMenuButton
 
+@export var initialize:bool = true
 
+@export var canvas:CanvasLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Global.load()
-	_video_options_fullscreen_toggle_menu_button_pressed()
+	if initialize and self.canvas.visible:
+		_video_options_fullscreen_toggle_menu_button_pressed()
+	
+	Global.toggle_menu.connect(_toggle_menu)
 	
 	var has_previous_save:bool = Global.save_data.get("game", {}).get("started", false)
 	continue_menu_button.disabled = not has_previous_save
 	
 	start_menu_button.pressed.connect(_start_menu_button_pressed)
 	continue_menu_button.pressed.connect(_continue_menu_button_pressed)
+	if hide_menu_canvas_button:
+		hide_menu_canvas_button.pressed.connect(_hide_menu_canvas_button)
 	
 	options_menu_button.pressed.connect(_options_menu_button_pressed)
 	credits_button.pressed.connect(_credits_menu_button_pressed)
@@ -73,6 +81,13 @@ func _start_menu_button_pressed() -> void:
 	Global.save()
 	get_tree().change_scene_to_file(game_scene)
 
+func _toggle_menu() -> void:
+	self.canvas.visible = not self.canvas.visible
+	if self.canvas.visible:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
 func _continue_menu_button_pressed() -> void:
 	get_tree().change_scene_to_file(game_scene)
 
@@ -86,6 +101,9 @@ func _hide_all_menus():
 	
 func _show_menu(menu_container:CenterContainer):
 	menu_container.visible = true
+
+func _hide_menu_canvas_button() -> void:
+	Global.toggle_menu.emit()
 
 func _options_menu_button_pressed() -> void:
 	_hide_all_menus()

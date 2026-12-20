@@ -17,6 +17,13 @@ signal play_voice_line
 # int id
 signal trigger_event
 
+signal toggle_menu
+# float sens
+signal mouse_sens_changed
+
+# RigidBody3D Node
+signal object_collided
+
 var save_file_location: String = "user://save_data_v4.json"
 var CHEVRON_LEFT:String = "<"
 var CHEVRON_RIGHT:String = ">"
@@ -132,6 +139,19 @@ var sfx: Dictionary = {
 	"flicker": "res://assets/audio/sfx/freesound_community-flickeringlight-90411.mp3",
 	"footsteps": "res://assets/audio/sfx/freesound_community-footsteps-on-wood-floor-14735.mp3",
 	"sting": "res://assets/audio/sfx/u_903n3qx7rq-dramatic-sting-118943.mp3",
+	"clack_1": "res://assets/audio/sfx/clack_1.wav",
+	"clack_2": "res://assets/audio/sfx/clack_2.wav",
+	"clack_3": "res://assets/audio/sfx/clack_3.wav",
+	"clack_4": "res://assets/audio/sfx/clack_4.wav",
+	"clack_5": "res://assets/audio/sfx/clack_5.wav",
+	"clack_6": "res://assets/audio/sfx/clack_6.wav",
+	"splash_1": "res://assets/audio/sfx/splash_1.wav",
+	"splash_2": "res://assets/audio/sfx/splash_2.wav",
+	"splash_3": "res://assets/audio/sfx/splash_3.wav",
+	"splash_4": "res://assets/audio/sfx/splash_4.wav",
+	"splash_5": "res://assets/audio/sfx/splash_5.wav",
+	"splash_6": "res://assets/audio/sfx/splash_6.wav"
+	
 }
 
 var DEFAULT_SAVE_DATA:Dictionary = {
@@ -159,6 +179,9 @@ var DEFAULT_SAVE_DATA:Dictionary = {
 			"difficulty": 1,
 			"tutorial": 1,
 			"mode": 0,
+		},
+		"controls": {
+			"mouse_sens": 0.05
 		},
 		"audio": {
 			"volume": {
